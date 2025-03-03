@@ -12,73 +12,322 @@
 % uitgewerkt (met medesturent VOORNAAM NAAM als mede-auteur).
 % 
 
-\section{Inleiding}%
+\section{Inleiding}
 \label{sec:inleiding}
 
-Waarover zal je graduaatsproef gaan? Introduceer het thema en zorg dat volgende zaken zeker duidelijk aanwezig zijn:
+\subsection{Kadering thema}
+In een tijd waarin persoonlijke financiën steeds complexer worden, met verschillende abonnementen, variabele energiekosten en diverse inkomstenbronnen, wordt het steeds belangrijker om een goed overzicht te hebben van de persoonlijke financiële situatie. Hoewel er verschillende oplossingen bestaan, zijn deze vaak te complex, te beperkt in functionaliteit, of niet aangepast aan de Belgische context.
 
+\subsection{Doelgroep}
+De primaire doelgroep bestaat uit particulieren die hun financiën beter willen beheren, met specifieke focus op jong\-volwassenen (25-40 jaar) die verschillende abonnementen en vaste lasten hebben en behoefte hebben aan een duidelijk financieel overzicht. Deze doelgroep is specifiek gekozen omdat zij vaak te maken hebben met:
 \begin{itemize}
-  \item kaderen thema
-  \item de doelgroep
-  \item de probleemstelling en (centrale) onderzoeksvraag
-  \item de onderzoeksdoelstelling
+  \item Meerdere inkomstenbronnen (hoofdbaan,\\ bijbaan, freelance werk)
+  \item Diverse abonnementen (streaming diensten,\\ gym, software)
+  \item Vaste lasten (hypotheek, energie, verzekeringen)
+  \item Beginnende interesse in beleggingen
 \end{itemize}
 
-Denk er aan: een typische graduaatsproef is \textit{toegepast onderzoek}, wat betekent dat je start vanuit een concrete probleemsituatie in bedrijfscontext, een \textbf{casus}. Het is belangrijk om je onderwerp goed af te bakenen: je gaat voor die \textit{ene specifieke probleemsituatie} op zoek naar een goede oplossing, op basis van de huidige kennis in het vakgebied.
+\subsection{Probleemstelling en onderzoeksvraag}
+De centrale onderzoeksvraag luidt: "Hoe kan een web-gebaseerd systeem ontwikkeld worden dat gebruikers effectief helpt bij het beheren van hun persoonlijke financiën, met focus op gebruiksgemak en automatisering van terugkerende taken?"
 
-De doelgroep moet ook concreet en duidelijk zijn, dus geen algemene of vaag gedefinieerde groepen zoals \emph{bedrijven}, \emph{developers}, \emph{Vlamingen}, enz. Je richt je in elk geval op it-professionals, een bachelorproef is geen populariserende tekst. Eén specifiek bedrijf (die te maken hebben met een concrete probleemsituatie) is dus beter dan \emph{bedrijven} in het algemeen.
+De huidige problematiek met bestaande financiële management tools:
+\begin{itemize}
+  \item Te complex voor dagelijks gebruik
+  \item Niet geoptimaliseerd voor de Belgische markt
+  \item Beperkt in functionaliteit voor het beheren van terugkerende betalingen
+  \item Onvoldoende flexibel in het categoriseren van uitgaven
+\end{itemize}
 
-Formuleer duidelijk de onderzoeksvraag! De begeleiders lezen nog steeds te veel voorstellen waarin we geen onderzoeksvraag terugvinden.
-
-Schrijf ook iets over de doelstelling. Wat zie je als het concrete eindresultaat van je onderzoek, naast de uitgeschreven scriptie? Is het een proof-of-concept, een rapport met aanbevelingen, \ldots Met welk eindresultaat kan je je bachelorproef als een succes beschouwen?
+\subsection{Onderzoeksdoelstelling}
+Het concrete eindresultaat van dit onderzoek zal bestaan uit:
+\begin{itemize}
+  \item Een volledig functionele web-applicatie die:
+  \begin{itemize}
+    \item Inkomsten en uitgaven kan tracken
+    \item Terugkerende betalingen kan beheren
+    \item Budgettering ondersteunt
+    \item Financiële rapportage en visualisatie biedt
+    \item[*] Optioneel: Beleggingsportefeuille kan beheren en monitoren
+    \item[*] Optioneel: AI-gedreven financieel advies en budgetteringstips
+  \end{itemize}
+  \item Technische documentatie en handleidingen
+  \item Een proof-of-concept implementatie met testdata
+\end{itemize}
 
 %---------- Stand van zaken ---------------------------------------------------
 
-\section{Literatuurstudie}%
+\section{Literatuurstudie}
 \label{sec:literatuurstudie}
 
-Hier beschrijf je de \emph{state-of-the-art} rondom je gekozen onderzoeksdomein, d.w.z.\ een inleidende, doorlopende tekst over het onderzoeksdomein van je graduaatsproef. Je steunt daarbij heel sterk op de professionele \emph{vakliteratuur}, en niet zozeer op populariserende teksten voor een breed publiek. Wat is de huidige stand van zaken in dit domein, en wat zijn nog eventuele open vragen (die misschien de aanleiding waren tot je onderzoeksvraag!)?
+De digitalisering van persoonlijk financieel beheer vereist een zorgvuldige balans tussen gebruiksgemak, veiligheid en functionaliteit. \textcite{Abad-Segura_González-Zamar_López-Meneses_Vázquez-Cano_2020} identificeren drie cruciale aspecten voor succesvolle FinTech-implementatie die direct relevant zijn voor persoonlijk financieel beheer:
+\begin{itemize}
+  \item Een robuuste technologische infrastructuur voor betrouwbare dienstverlening
+  \item Sterke gebruikersverificatie en gegevensbescherming
+  \item Naleving van relevante regelgeving en standaarden
+\end{itemize}
 
-Je mag de titel van deze sectie ook aanpassen (literatuurstudie, stand van zaken, enz.). Zijn er al gelijkaardige onderzoeken gevoerd? Wat concluderen ze? Wat is het verschil met jouw onderzoek?
+Voor de beoogde doelgroep van jongvolwassenen is automatisering en AI-integratie essentieel. \textcite{Suryono_Budi_Purwandari_2020} tonen aan dat AI-technologieën significant bijdragen aan verbeterde financiële dienstverlening door:
+\begin{itemize}
+  \item Automatische categorisering van transacties
+  \item Gepersonaliseerde financiële inzichten op basis van gebruikersgedrag
+  \item Kostenefficiënte verwerking van financiële data
+  \item Verbeterde toegankelijkheid van financiële diensten
+\end{itemize}
 
-Verwijs bij elke introductie van een term of bewering over het domein naar de vakliteratuur, bijvoorbeeld~\autocite{Hykes2013}! Denk zeker goed na welke werken je refereert en waarom.
+In de context van de Belgische markt is de integratie met bestaande banksystemen cruciaal. Het McKinsey rapport \textcite{McKinseyOpenBanking2023} benadrukt dat open banking essentieel is voor moderne financiële applicaties, met name voor:
+\begin{itemize}
+  \item Geautomatiseerde account aggregatie voor volledig financieel overzicht
+  \item Veilige en gestandaardiseerde data-uitwisseling
+  \item Verbeterde mogelijkheden voor persoonlijke financiële analyse
+\end{itemize}
 
-Draag zorg voor correcte literatuurverwijzingen! Een bronvermelding hoort thuis \emph{binnen} de zin waar je je op die bron baseert, dus niet er buiten! Maak meteen een verwijzing als je gebruik maakt van een bron. Doe dit dus \emph{niet} aan het einde van een lange paragraaf. Baseer nooit teveel aansluitende tekst op eenzelfde bron.
+De rol van artificiële intelligentie in financieel advies wordt steeds prominenter, met name door de opkomst van robo-advisors en generatieve AI. \textcite{caspi2023generative} analyseren de regulatoire uitdagingen van deze technologieën en maken een belangrijk onderscheid tussen twee types AI-systemen in financieel advies. Enerzijds zijn er robo-advisors, die werken met ``transparante algoritmes en duidelijke, regelgebaseerde beslissingsprocessen.'' Anderzijds zijn er generatieve AI-modellen zoals Large Language Models (LLMs), die complexer en minder doorzichtig zijn in hun werking.
 
-Als je informatie over bronnen verzamelt in JabRef, zorg er dan voor dat alle nodige info aanwezig is om de bron terug te vinden (zoals uitvoerig besproken in de lessen Research Methods).
+Hun onderzoek identificeert verschillende cruciale aspecten van AI in financieel advies:
+\begin{itemize}
+  \item Robo-advisors kunnen kosteneffectief gepersonaliseerd investeringsadvies geven
+  \item De markt voor geautomatiseerd advies groeit significant, met voorspelde activa van US\$2.76 triljoen in 2023
+  \item Generatieve AI biedt nieuwe mogelijkheden voor persoonlijk financieel advies, maar brengt ook unieke uitdagingen met zich mee
+  \item De 'black box' natuur van LLMs maakt regulering en monitoring complexer dan bij traditionele robo-advisors
+\end{itemize}
 
-% Voor literatuurverwijzingen zijn er twee belangrijke commando's:
-% \autocite{KEY} => (Auteur, jaartal) Gebruik dit als de naam van de auteur
-%   geen onderdeel is van de zin.
-% \textcite{KEY} => Auteur (jaartal)  Gebruik dit als de auteursnaam wel een
-%   functie heeft in de zin (bv. ``Uit onderzoek door Doll & Hill (1954) bleek
-%   ...'')
+\subsection{Open Banking en Data-Sharing}
+In een recente systematische review van open banking literatuur, identificeren \textcite{Xie_Hu_2024} drie cruciale aspecten van deze innovatie. Ten eerste bevordert open banking de concurrentie en innovatie in de financiële sector door klanten controle te geven over hun bankgegevens. Dit stelt fintech-bedrijven in staat om geavanceerde diensten te ontwikkelen op basis van deze data, wat leidt tot betere financiële dienstverlening.
 
-Je mag deze sectie nog verder onderverdelen in subsecties als dit de structuur van de tekst kan verduidelijken.
+Ten tweede benadrukken Xie en Hu de rol van institutionele regelingen in het succes van open banking initiatieven. De auteurs wijzen op een belangrijk spanningsveld: ``terwijl fintech-bedrijven vaak betere data-analysetechnologieën hebben, worden ze beperkt door gebrek aan toegang tot uitgebreide klantgegevens'' \textcite{Xie_Hu_2024}. Open banking lost dit probleem op door klanten de mogelijkheid te geven hun gegevens te delen.
+
+Ten derde onderstrepen ze de cruciale rol van de overheid in het bevorderen en reguleren van open banking. Dit omvat niet alleen het stimuleren van data-sharing, maar ook het waarborgen van privacy en het voorkomen van excessieve risico's. Zoals de auteurs opmerken: ``de overgang naar open banking introduceert verschillende regulatoire uitdagingen, waaronder het risico op overmatige risiconame door banken en de mogelijkheid van regulatory arbitrage'' \textcite{Xie_Hu_2024}.
+
+\subsection{Data Security en Vertrouwen}
+\textcite{nayak2021does} onderzochten de cruciale rol van data security en vertrouwen bij de adoptie van fintech-diensten. Hun onderzoek identificeert drie kernelementen die de acceptatie van fintech beïnvloeden:
+
+\begin{itemize}
+  \item \textbf{Data Security}: De bescherming van gebruikers\-gegevens is een fundamentele voorwaarde voor adoptie.
+  
+  \item \textbf{Gebruikers\-vertrouwen}: Het onderzoek toont aan dat vertrouwen direct gekoppeld is aan veiligheids\-perceptie.
+  
+  \item \textbf{Interface Design}: De gebruikers\-interface speelt een cruciale rol bij vertrouwen. Een professionele interface verhoogt het vertrouwen in de dienst.
+\end{itemize}
+
+De studie benadrukt dat ``financiële instellingen prioriteit moeten geven aan het waarborgen van de vertrouwelijkheid en beschikbaarheid van klantgegevens'' \textcite{nayak2021does}.
+
+\subsection{Toegankelijkheid en Design Patterns}
+\textcite{zaina2022preventing} benadrukken het belang van toegankelijkheid in fintech-applicaties en presenteren richtlijnen voor het gebruik van UI design patterns. Hun onderzoek toont aan dat ``toegankelijkheid niet verward moet worden met bruikbaarheid, maar gezien moet worden als onderdeel van 'universele bruikbaarheid' - het creëren van producten die toegankelijk zijn voor de breedst mogelijke groep gebruikers.''
+
+De onderzoekers identificeren verschillende cruciale aspecten voor toegankelijke fintech-applicaties:
+\begin{itemize}
+  \item \textbf{Universeel Design}: Het ontwerp moet rekening houden met gebruikers met verschillende vaardigheden en beperkingen, inclusief tijdelijke beperkingen.
+  
+  \item \textbf{Design Patterns}: Het gebruik van bewezen UI-patronen moet worden gecombineerd met toegankelijkheidsrichtlijnen om barrières te voorkomen.
+  
+  \item \textbf{Mobiele Uitdagingen}: Specifieke aandacht voor mobiele beperkingen zoals schermgrootte, verwerkingscapaciteit en navigatieproblemen.
+\end{itemize}
+
+De studie benadrukt dat ``het vroegtijdig integreren van toegankelijkheidsrichtlijnen in het ontwikkelproces essentieel is voor het creëren van inclusieve fintech-applicaties'' \textcite{zaina2022preventing}. Dit is bijzonder relevant voor financiële applicaties, waar toegankelijkheid direct bijdraagt aan financiële inclusie.
+
+\subsection{Regulatoire Compliance in FinTech}
+\textcite{obeng2024transformative} analyseren de transformatieve impact van FinTech op regulatoire compliance in de banksector. Hun onderzoek identificeert drie kerngebieden waar FinTech de naleving van regelgeving beïnvloedt:
+
+\begin{itemize}
+  \item \textbf{Automatisering van Compliance}: De integratie van AI en blockchain technologie heeft de mogelijkheid om compliance-processen te automatiseren, met name op het gebied van ``anti-money laundering (AML) en know your customer (KYC) vereisten'' \textcite{obeng2024transformative}.
+  
+  \item \textbf{Grensoverschrijdende Uitdagingen}: FinTech-oplossingen vervagen geografische en jurisdictionele grenzen, wat leidt tot complexere compliance-vereisten. De auteurs benadrukken dat ``regulatoire frameworks moeten evolueren om deze nieuwe realiteit te accommoderen.''
+  
+  \item \textbf{RegTech Innovatie}: De opkomst van regulatory technology (RegTech) biedt nieuwe mogelijkheden voor ``verbeterde monitoring en compliance-automatisering, wat de samenwerking tussen toezichthouders en marktpartijen bevordert'' \textcite{obeng2024transformative}.
+\end{itemize}
+
+Het onderzoek benadrukt het belang van proactieve regulatoire benaderingen die innovatie balanceren met risicobeheer. Zoals de auteurs stellen: ``Het waarborgen van de integriteit en veerkracht van de banksector te midden van een snel evoluerend digitaal landschap vereist adaptieve regelgevende strategieën.''
+
+\subsection{Server-Side Rendering en Virtual DOM}
+\textcite{jartarghar2022react} analyseren de voordelen van server-side rendering met Next.js. Hun onderzoek belicht twee cruciale aspecten:
+
+\begin{itemize}
+  \item \textbf{Virtual DOM}: React's virtuele DOM verbetert prestaties door wijzigingen eerst in-memory door te voeren.
+  
+  \item \textbf{Server Rendering}: Next.js verwerkt pagina's server-side voor betere prestaties:
+  \begin{itemize}
+    \item Snellere initiële laadtijden
+    \item Verbeterde SEO
+    \item Efficiënte data\-verwerking
+  \end{itemize}
+\end{itemize}
+
+\subsection{Technische Implementatie en Gebruikerservaring}
+\textcite{solomon2024optimizing} presenteert een uitgebreid raamwerk voor de ontwikkeling van fintech-applicaties dat de balans tussen gebruikerservaring (UX) en backend-prestaties waarborgt. Het onderzoek identificeert vier cruciale fasen in het ontwikkelingsproces:
+
+\begin{itemize}
+  \item \textbf{Gebruikersgerichte Analyse}: Het belang van het ontwikkelen van gebruikerspersona's en het in kaart brengen van gebruikersreizen om de behoeften van zowel beginnende als gevorderde gebruikers te begrijpen.
+  
+  \item \textbf{Frontend-optimalisatie}: De noodzaak van responsief ontwerp en iteratieve gebruikerstests om een intuïtieve interface te creëren die complexe financiële taken vereenvoudigt.
+  
+  \item \textbf{Backend-architectuur}: Het implementeren van schaalbare cloud-gebaseerde oplossingen en geoptimaliseerde databases om hoge transactievolumes te verwerken zonder compromissen op het gebied van prestaties.
+  
+  \item \textbf{Continue Monitoring}: Het belang van real-time prestatiebewaking en geautomatiseerde testpijplijnen om de stabiliteit en veiligheid van de applicatie te waarborgen.
+\end{itemize}
+
+Gbadebo benadrukt dat ``het succes van fintech-applicaties afhangt van de synergie tussen een vlekkeloze gebruikerservaring en een robuuste backend-infrastructuur'' \textcite{solomon2024optimizing}. Dit is vooral relevant in een financiële context waar gebruikersvertrouwen en operationele efficiëntie cruciale onderscheidende factoren zijn.
+
+\subsection{Performance-Optimalisatie met Next.js}
+\textcite{patel2023analyzing} analyseert verschillende optimalisatie\-technieken in Next.js die de prestaties en SEO van web-applicaties significant kunnen verbeteren. Het onderzoek identificeert vier kern\-strategieën:
+
+\begin{itemize}
+  \item \textbf{Incrementele Statische Regeneratie}: Deze techniek ``genereert HTML-bestanden en regenereert deze na een bepaalde tijd, in plaats van bij elk verzoek zoals bij Server-Side Rendering.'' Dit zorgt voor snelle laadtijden terwijl de content toch actueel blijft.
+  
+  \item \textbf{JavaScript Bundle Optimalisatie}: Door code splitting en het gebruik van React.Lazy en Suspense componenten wordt de initiële JavaScript bundle met 587kb gereduceerd.
+  
+  \item \textbf{Server-Side Rendering}: Deze techniek verbetert de initiële laadtijd door HTML op de server te genereren voordat deze naar de client wordt verzonden.
+  
+  \item \textbf{Automatische Beeld\-optimalisatie}: Met de next-optimized-images bibliotheek worden afbeeldingen automatisch geoptimaliseerd, wat resulteert in snellere laadtijden en verbeterde SEO.
+\end{itemize}
+
+De implementatie van deze technieken leidde tot meetbare verbeteringen:
+\begin{itemize}
+  \item 50\% verbetering in initiële laadtijd
+  \item 30\% verbetering in totale pagina laadtijd
+  \item 20\% verbetering in tijd tot interactiviteit
+\end{itemize}
 
 %---------- Methodologie ------------------------------------------------------
-\section{Methodologie}%
+
+\section{Methodologie}
 \label{sec:methodologie}
 
-Hier beschrijf je hoe je van plan bent het onderzoek te voeren. Welke onderzoekstechniek ga je toepassen om elk van je onderzoeksvragen te beantwoorden? Gebruik je hiervoor literatuurstudie, interviews met belanghebbenden (bv.~voor requirements-analyse), experimenten, simulaties, vergelijkende studie, risico-analyse, PoC, \ldots?
+Het onderzoek zal worden uitgevoerd in verschillende fasen:
 
-Valt je onderwerp onder één van de typische soorten graduaatsproeven die besproken zijn in de lessen Research Methods (bv.\ vergelijkende studie of risico-analyse)? Zorg er dan ook voor dat we duidelijk de verschillende stappen terug vinden die we verwachten in dit soort onderzoek!
+\begin{itemize}
+  \item \textbf{Fase 1: Analyse} 
+  \begin{itemize}
+    \item Literatuurstudie van bestaande oplossingen en technologieën
+    \item Requirements analyse via interviews met potentiële gebruikers
+    \item Technische haalbaarheidsanalyse
+    \item Selectie van technologiestack en ontwikkeltools
+  \end{itemize}
 
-Vermijd onderzoekstechnieken die geen objectieve, meetbare resultaten kunnen opleveren. Enquêtes, bijvoorbeeld, zijn voor een graduaatsproef informatica meestal \textbf{niet geschikt}. De antwoorden zijn eerder meningen dan feiten en in de praktijk blijkt het ook bijzonder moeilijk om voldoende respondenten te vinden. Studenten die een enquête willen voeren, hebben meestal ook geen goede definitie van de populatie, waardoor ook niet kan aangetoond worden dat eventuele resultaten representatief zijn.
+  \item \textbf{Fase 2: Ontwikkeling Core Functionaliteit}
+  \begin{itemize}
+    \item Ontwikkeling van de basis architectuur
+    \item Implementatie van gebruikersauthenticatie en autorisatie
+    \item Ontwikkeling van core financiële tracking functionaliteit
+    \item Integratie van basis rapportage en visualisatie
+  \end{itemize}
 
-Uit dit onderdeel moet duidelijk naar voor komen dat je graduaatsproef ook technisch voldoen\-de diepgang zal bevatten. Het zou niet kloppen als een graduaatsproef informatica ook door bv.\ een student marketing zou kunnen uitgevoerd worden.
+  \item \textbf{Fase 3: Testing en Optimalisatie} 
+  \begin{itemize}
+    \item Uitvoeren van unit tests en integratietests
+    \item Performance testing en optimalisatie
+    \item Security audit en penetratietests
+    \item Gebruikerstests en feedback verwerking
+  \end{itemize}
 
-Je beschrijft ook al welke tools (hardware, software, diensten, \ldots) je denkt hiervoor te gebruiken of te ontwikkelen.
+  \item \textbf{Fase 4: Optionele Modules} (indien tijd beschikbaar)
+  \begin{itemize}
+    \item Ontwikkeling van de beleggingsmodule
+    \item Implementatie van AI-gedreven adviesfunctionaliteit
+    \item Integratie met externe financiële diensten
+  \end{itemize}
+\end{itemize}
 
-Probeer ook een tijdschatting te maken. Hoe lang zal je met elke fase van je onderzoek bezig zijn en wat zijn de concrete \emph{deliverables} in elke fase?
+Voor elke fase zijn de volgende deliverables gepland:
+
+\begin{itemize}
+  \item \textbf{Fase 1}:
+  \begin{itemize}
+    \item Gedetailleerd functioneel design document
+    \item Technische architectuur document
+    \item Prototype UI/UX designs
+  \end{itemize}
+
+  \item \textbf{Fase 2}:
+  \begin{itemize}
+    \item Werkende basis applicatie
+    \item API documentatie
+    \item Database schema en documentatie
+  \end{itemize}
+
+  \item \textbf{Fase 3}:
+  \begin{itemize}
+    \item Test rapportages
+    \item Performance metrics
+    \item Security audit rapport
+  \end{itemize}
+
+  \item \textbf{Fase 4}:
+  \begin{itemize}
+    \item Documentatie van optionele modules
+    \item Integratie handleidingen
+    \item Gebruikershandleiding voor nieuwe functionaliteit
+  \end{itemize}
+\end{itemize}
+
+De ontwikkeling zal gebruik maken van de volgende tools en technologieën:
+
+\begin{itemize}
+  \item \textbf{Frontend}:
+  \begin{itemize}
+    \item Next.js voor server-side rendering en optimale prestaties
+    \item React voor component-gebaseerde UI ontwikkeling
+    \item TailwindCSS voor responsive design
+  \end{itemize}
+
+  \item \textbf{Backend}:
+  \begin{itemize}
+    \item Node.js met Express voor de API
+    \item PostgreSQL voor data persistentie
+    \item Redis voor caching
+  \end{itemize}
+
+  \item \textbf{DevOps \& Testing}:
+  \begin{itemize}
+    \item Docker voor containerization
+    \item Jest voor unit testing
+    \item Cypress voor end-to-end testing
+  \end{itemize}
+\end{itemize}
 
 %---------- Verwachte resultaten ----------------------------------------------
-\section{Verwacht resultaat, conclusie}%
+
+\section{Verwacht resultaat, conclusie}
 \label{sec:verwachte_resultaten}
 
-Hier beschrijf je welke resultaten je verwacht. Als je metingen en simulaties uitvoert, kan je hier al mock-ups maken van de grafieken samen met de verwachte conclusies. Benoem zeker al je assen en de onderdelen van de grafiek die je gaat gebruiken. Dit zorgt ervoor dat je concreet weet welk soort data je moet verzamelen en hoe je die moet meten.
+Het verwachte eindresultaat zal bestaan uit:
 
-Wat heeft de doelgroep van je onderzoek aan het resultaat? Op welke manier zorgt jouw graduaatsproef voor een meerwaarde?
+\subsection{Technische Deliverables}
+\begin{itemize}
+  \item Een volledig functionele web-applicatie
+  \item API-documentatie
+  \item Gebruikers\-handleiding
+  \item Technische documentatie
+  \item Test\-resultaten en beveiligings\-rapport
+  \item[*] Optioneel: Beleggings\-module met real-time koers\-informatie
+\end{itemize}
 
-Hier beschrijf je wat je verwacht uit je onderzoek, met de motivatie waarom. Het is \textbf{niet} erg indien uit je onderzoek andere resultaten en conclusies vloeien dan dat je hier beschrijft: het is dan juist interessant om te onderzoeken waarom jouw hypothesen niet overeenkomen met de resultaten.
+\subsection{Meerwaarde voor de Doelgroep}
+De applicatie zal concrete voordelen bieden:
+\begin{itemize}
+  \item Beter inzicht in persoonlijke financiën door:
+  \begin{itemize}
+    \item Geautomatiseerde categorisering van uitgaven
+    \item Visualisatie van uitgavenpatronen
+    \item Voorspelling van toekomstige uitgaven
+  \end{itemize}
+  \item Automatisering van financiële administratie
+  \item Verbeterde budgettering met waarschuwingssysteem
+  \item[*] Optioneel: Geïntegreerd overzicht van beleggingsportefeuille
+  \item[*] Optioneel: Gepersonaliseerd AI-advies voor:
+  \begin{itemize}
+    \item Budgetteringstips gebaseerd op uitgavenpatronen
+    \item Suggesties voor kostenbesparingen
+    \item Basis beleggingsadvies en educatie
+    \item Antwoorden op financiële vragen
+  \end{itemize}
+\end{itemize}
+
+\subsection{Verwachte Impact}
+We verwachten dat de applicatie zal leiden tot:
+\begin{itemize}
+  \item 30\% tijdsbesparing in financieel beheer
+  \item Verbeterd financieel inzicht voor gebruikers
+  \item Vroege detectie van financiële problemen
+  \item Betere budgetteringsgewoonten
+\end{itemize}
 

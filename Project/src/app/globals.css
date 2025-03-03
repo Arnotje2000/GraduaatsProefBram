@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Primary - Purple */
+  --purple-900: #5347A1;
+  --purple-800: #6657C6;
+  --purple-700: #7664E4;
+  --purple-600: #8470FF;
+  --purple-500: #A498FF;
+  --purple-400: #BFB7FF;
+  --purple-300: #D6D2FF;
+  --purple-200: #ECEAFF;
+  --purple-100: #F5F4FF;
+
+  /* Neutral - Gray */
+  --gray-900: #111113;
+  --gray-800: #222226;
+  --gray-700: #343438;
+  --gray-600: #45454B;
+  --gray-500: #56565E;
+  --gray-400: #82828C;
+  --gray-300: #A1A1A9;
+  --gray-200: #D0D0D4;
+  --gray-100: #EFEFF1;
+
+  /* Black & White */
+  --black: #000000;
+  --white: #FFFFFF;
+
+  /* Warning - Orange */
+  --orange-500: #F9970C;
+  --orange-200: #FEF4E1;
+
+  /* Success - Green */
+  --green-800: #297B32;
+  --green-200: #E5FAE6;
+
+  /* Danger - Red */
+  --red-500: #E83838;
+  --red-200: #FFEBEB;
+
+  /* Background and text colors */
+  --background-color: #051f20; /* Dark Green for background */
+  --text-color: #ffffff; /* White for text */
+
+  /* Existing Colors */
+  --color-1: #051f20;  /* Dark Green */
+  --color-2: #0b2b26;  /* Darker Green */
+  --color-3: #163632;  /* Even Darker Green */
+  --color-4: #235347;  /* Dark Teal */
+  --color-5: #8eb69b; /* Light Teal */
+  --color-6: #daf1de; /* Lightest Green */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: 'Inter', sans-serif;
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+h1 {
+  font-weight: 700; /* Bold */
+}
+
+h2 {
+  font-weight: 600; /* Bold */
+}
+
+p {
+  font-weight: 400; /* Regular */
+}
+
+em {
+  font-weight: 300; /* Light */
+}
+
+
