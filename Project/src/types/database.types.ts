@@ -13,35 +13,29 @@ export interface Database {
         Row: {
           id: string
           email: string
-          full_name: string | null
-          first_name: string | null
-          last_name: string | null
+          first_name: string
+          last_name: string
           avatar_url: string | null
           created_at: string
           updated_at: string
-          default_currency: string
         }
         Insert: {
-          id: string
+          id?: string
           email: string
-          full_name?: string | null
-          first_name?: string | null
-          last_name?: string | null
+          first_name: string
+          last_name: string
           avatar_url?: string | null
           created_at?: string
           updated_at?: string
-          default_currency?: string
         }
         Update: {
           id?: string
           email?: string
-          full_name?: string | null
-          first_name?: string | null
-          last_name?: string | null
+          first_name?: string
+          last_name?: string
           avatar_url?: string | null
           created_at?: string
           updated_at?: string
-          default_currency?: string
         }
       }
       categories: {
@@ -50,10 +44,8 @@ export interface Database {
           user_id: string
           name: string
           description: string | null
-          color: string | null
-          icon: string | null
-          parent_category_id: string | null
-          is_income: boolean
+          color_id: string | null
+          icon_id: string | null
           created_at: string
           updated_at: string
         }
@@ -62,10 +54,8 @@ export interface Database {
           user_id: string
           name: string
           description?: string | null
-          color?: string | null
-          icon?: string | null
-          parent_category_id?: string | null
-          is_income?: boolean
+          color_id?: string | null
+          icon_id?: string | null
           created_at?: string
           updated_at?: string
         }
@@ -74,54 +64,8 @@ export interface Database {
           user_id?: string
           name?: string
           description?: string | null
-          color?: string | null
-          icon?: string | null
-          parent_category_id?: string | null
-          is_income?: boolean
-          created_at?: string
-          updated_at?: string
-        }
-      }
-      payment_methods: {
-        Row: {
-          id: string
-          user_id: string
-          account_id: string
-          name: string
-          card_number: string | null
-          type: 'credit_card' | 'debit_card' | 'bank_transfer' | 'cash' | 'digital_wallet' | 'other'
-          provider: 'visa' | 'mastercard' | 'amex' | 'paypal' | 'bank' | 'cash' | 'other'
-          icon: string | null
-          is_default: boolean
-          is_active: boolean
-          created_at: string
-          updated_at: string
-        }
-        Insert: {
-          id?: string
-          user_id: string
-          account_id: string
-          name: string
-          card_number?: string | null
-          type: 'credit_card' | 'debit_card' | 'bank_transfer' | 'cash' | 'digital_wallet' | 'other'
-          provider: 'visa' | 'mastercard' | 'amex' | 'paypal' | 'bank' | 'cash' | 'other'
-          icon?: string | null
-          is_default?: boolean
-          is_active?: boolean
-          created_at?: string
-          updated_at?: string
-        }
-        Update: {
-          id?: string
-          user_id?: string
-          account_id?: string
-          name?: string
-          card_number?: string | null
-          type?: 'credit_card' | 'debit_card' | 'bank_transfer' | 'cash' | 'digital_wallet' | 'other'
-          provider?: 'visa' | 'mastercard' | 'amex' | 'paypal' | 'bank' | 'cash' | 'other'
-          icon?: string | null
-          is_default?: boolean
-          is_active?: boolean
+          color_id?: string | null
+          icon_id?: string | null
           created_at?: string
           updated_at?: string
         }
@@ -131,132 +75,82 @@ export interface Database {
           id: string
           user_id: string
           name: string
-          type: 'checking' | 'savings' | 'credit_card' | 'investment' | 'cash' | 'other'
-          currency: string
-          initial_balance: number
-          current_balance: number
+          type_id: string
+          currency_id: string
+          balance: number
           is_active: boolean
+          icon_id: string | null
           created_at: string
           updated_at: string
-          icon: string | null
         }
         Insert: {
           id?: string
           user_id: string
           name: string
-          type: 'checking' | 'savings' | 'credit_card' | 'investment' | 'cash' | 'other'
-          currency?: string
-          initial_balance?: number
-          current_balance?: number
+          type_id: string
+          currency_id: string
+          balance: number
           is_active?: boolean
+          icon_id?: string | null
           created_at?: string
           updated_at?: string
-          icon?: string | null
         }
         Update: {
           id?: string
           user_id?: string
           name?: string
-          type?: 'checking' | 'savings' | 'credit_card' | 'investment' | 'cash' | 'other'
-          currency?: string
-          initial_balance?: number
-          current_balance?: number
+          type_id?: string
+          currency_id?: string
+          balance?: number
           is_active?: boolean
+          icon_id?: string | null
           created_at?: string
           updated_at?: string
-          icon?: string | null
         }
       }
       transactions: {
         Row: {
           id: string
           user_id: string
-          account_id: string
           category_id: string | null
           amount: number
           description: string | null
           date: string
-          type: 'income' | 'expense' | 'transfer'
-          status: 'pending' | 'cleared' | 'reconciled'
-          recurring_transaction_id: string | null
-          payment_method_id: string | null
+          type_id: string
+          is_recurring: boolean
+          recurrence_frequency: 'daily' | 'weekly' | 'monthly' | 'yearly' | null
+          status: 'not_paid_yet' | 'completed'
+          payment_method_id: string
           created_at: string
           updated_at: string
         }
         Insert: {
           id?: string
           user_id: string
-          account_id: string
           category_id?: string | null
           amount: number
           description?: string | null
           date: string
-          type: 'income' | 'expense' | 'transfer'
-          status: 'pending' | 'cleared' | 'reconciled'
-          recurring_transaction_id?: string | null
-          payment_method_id?: string | null
+          type_id: string
+          is_recurring?: boolean
+          recurrence_frequency?: 'daily' | 'weekly' | 'monthly' | 'yearly' | null
+          status?: 'not_paid_yet' | 'completed'
+          payment_method_id?: string
           created_at?: string
           updated_at?: string
         }
         Update: {
           id?: string
           user_id?: string
-          account_id?: string
           category_id?: string | null
           amount?: number
           description?: string | null
           date?: string
-          type?: 'income' | 'expense' | 'transfer'
-          status?: 'pending' | 'cleared' | 'reconciled'
-          recurring_transaction_id?: string | null
-          payment_method_id?: string | null
-          created_at?: string
-          updated_at?: string
-        }
-      }
-      recurring_transactions: {
-        Row: {
-          id: string
-          user_id: string
-          account_id: string
-          category_id: string | null
-          amount: number
-          description: string
-          frequency: 'daily' | 'weekly' | 'monthly' | 'yearly'
-          start_date: string
-          end_date: string | null
-          last_generated: string | null
-          is_active: boolean
-          created_at: string
-          updated_at: string
-        }
-        Insert: {
-          id?: string
-          user_id: string
-          account_id: string
-          category_id?: string | null
-          amount: number
-          description: string
-          frequency: 'daily' | 'weekly' | 'monthly' | 'yearly'
-          start_date: string
-          end_date?: string | null
-          last_generated?: string | null
-          is_active?: boolean
-          created_at?: string
-          updated_at?: string
-        }
-        Update: {
-          id?: string
-          user_id?: string
-          account_id?: string
-          category_id?: string | null
-          amount?: number
-          description?: string
-          frequency?: 'daily' | 'weekly' | 'monthly' | 'yearly'
-          start_date?: string
-          end_date?: string | null
-          last_generated?: string | null
-          is_active?: boolean
+          type_id?: string
+          is_recurring?: boolean
+          recurrence_frequency?: 'daily' | 'weekly' | 'monthly' | 'yearly' | null
+          status?: 'not_paid_yet' | 'completed'
+          payment_method_id?: string
           created_at?: string
           updated_at?: string
         }
@@ -265,11 +159,11 @@ export interface Database {
         Row: {
           id: string
           user_id: string
-          category_id: string
+          category_id: string | null
           amount: number
           period: 'monthly' | 'yearly'
           start_date: string
-          end_date: string | null
+          end_date: string
           is_active: boolean
           created_at: string
           updated_at: string
@@ -277,11 +171,11 @@ export interface Database {
         Insert: {
           id?: string
           user_id: string
-          category_id: string
+          category_id?: string | null
           amount: number
           period: 'monthly' | 'yearly'
           start_date: string
-          end_date?: string | null
+          end_date: string
           is_active?: boolean
           created_at?: string
           updated_at?: string
@@ -289,58 +183,146 @@ export interface Database {
         Update: {
           id?: string
           user_id?: string
-          category_id?: string
+          category_id?: string | null
           amount?: number
           period?: 'monthly' | 'yearly'
           start_date?: string
-          end_date?: string | null
+          end_date?: string
           is_active?: boolean
           created_at?: string
           updated_at?: string
         }
       }
-      investment_portfolios: {
+      payment_methods: {
         Row: {
           id: string
           user_id: string
-          account_id: string
-          symbol: string
-          shares: number
-          purchase_price: number
-          purchase_date: string
-          current_price: number | null
-          last_updated: string | null
-          notes: string | null
+          account_id: string | null
+          name: string
+          card_number: string
+          type_id: string
+          provider_id: string
+          is_active: boolean
           created_at: string
           updated_at: string
         }
         Insert: {
           id?: string
           user_id: string
-          account_id: string
-          symbol: string
-          shares: number
-          purchase_price: number
-          purchase_date: string
-          current_price?: number | null
-          last_updated?: string | null
-          notes?: string | null
+          account_id?: string | null
+          name: string
+          card_number: string
+          type_id: string
+          provider_id: string
+          is_active?: boolean
           created_at?: string
           updated_at?: string
         }
         Update: {
           id?: string
           user_id?: string
-          account_id?: string
-          symbol?: string
-          shares?: number
-          purchase_price?: number
-          purchase_date?: string
-          current_price?: number | null
-          last_updated?: string | null
-          notes?: string | null
+          account_id?: string | null
+          name?: string
+          card_number?: string
+          type_id?: string
+          provider_id?: string
+          is_active?: boolean
           created_at?: string
           updated_at?: string
+        }
+      }
+      currencies: {
+        Row: {
+          id: string
+          code: string
+          name: string
+          symbol: string
+        }
+        Insert: {
+          id?: string
+          code: string
+          name: string
+          symbol: string
+        }
+        Update: {
+          id?: string
+          code?: string
+          name?: string
+          symbol?: string
+        }
+      }
+      types: {
+        Row: {
+          id: string
+          name: string
+          description: string | null
+          entity_type: 'account' | 'transaction' | 'payment_method'
+        }
+        Insert: {
+          id?: string
+          name: string
+          description?: string | null
+          entity_type: 'account' | 'transaction' | 'payment_method'
+        }
+        Update: {
+          id?: string
+          name?: string
+          description?: string | null
+          entity_type?: 'account' | 'transaction' | 'payment_method'
+        }
+      }
+      icons: {
+        Row: {
+          id: string
+          name: string
+          path: string
+          entity_type: 'category' | 'account' | 'payment_method'
+        }
+        Insert: {
+          id?: string
+          name: string
+          path: string
+          entity_type: 'category' | 'account' | 'payment_method'
+        }
+        Update: {
+          id?: string
+          name?: string
+          path?: string
+          entity_type?: 'category' | 'account' | 'payment_method'
+        }
+      }
+      colors: {
+        Row: {
+          id: string
+          name: string
+          hex_value: string
+        }
+        Insert: {
+          id?: string
+          name: string
+          hex_value: string
+        }
+        Update: {
+          id?: string
+          name?: string
+          hex_value?: string
+        }
+      }
+      providers: {
+        Row: {
+          id: string
+          name: string
+          description: string | null
+        }
+        Insert: {
+          id?: string
+          name: string
+          description?: string | null
+        }
+        Update: {
+          id?: string
+          name?: string
+          description?: string | null
         }
       }
     }
@@ -372,14 +354,50 @@ export type Transaction = Tables<'transactions'>
 
 // Extended types for joined data
 export type TransactionWithJoins = Transaction & {
-  categories?: Pick<Category, 'name' | 'color' | 'icon'>;
-  accounts?: Pick<Account, 'currency' | 'icon'>;
-  payment_methods?: Pick<PaymentMethod, 'name' | 'card_number' | 'type' | 'provider' | 'icon'>;
-  // Additional computed fields
-  currency?: string;
-  method?: string;
+  account?: {
+    id: string;
+    name: string;
+    type: {
+      name: string;
+    };
+    currency: {
+      code: string;
+      symbol: string;
+    };
+  };
+  category?: {
+    id: string;
+    name: string;
+    color: {
+      name: string;
+      hex_value: string;
+    };
+    icon: {
+      name: string;
+      path: string;
+    };
+  };
+  type?: {
+    id: string;
+    name: string;
+    description: string | null;
+  };
+  paymentMethod?: {
+    id: string;
+    name: string;
+    card_number: string;
+    provider: {
+      name: string;
+    };
+    account: {
+      name: string;
+    };
+  };
 }
 
-export type RecurringTransaction = Tables<'recurring_transactions'>
 export type Budget = Tables<'budgets'>
-export type InvestmentPortfolio = Tables<'investment_portfolios'> 
+export type Currency = Tables<'currencies'>
+export type Type = Tables<'types'>
+export type Icon = Tables<'icons'>
+export type Color = Tables<'colors'>
+export type Provider = Tables<'providers'>
