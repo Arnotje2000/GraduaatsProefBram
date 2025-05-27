@@ -1,0 +1,3 @@
+insert into public.accounts (id, user_id, name, type_id, currency_id, initial_balance, is_active, icon_id, created_at, updated_at) values
+(uuid_generate_v4(), 'c7094328-7ade-40e5-86e0-b4f6aae1c9a9', 'Main Savings', (select id from public.types where name = 'Savings'), (select id from public.currencies where code = 'USD'), 1000.00, true, (select id from public.icons where name = 'Bank'), now(), now()),
+(uuid_generate_v4(), 'c7094328-7ade-40e5-86e0-b4f6aae1c9a9', 'Daily Checking', (select id from public.types where name = 'Checking'), (select id from public.currencies where code = 'USD'), 500.00, true, (select id from public.icons where name = 'Bank'), now(), now());

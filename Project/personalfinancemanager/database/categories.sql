@@ -1,0 +1,3 @@
+insert into public.categories (id, user_id, name, description, color_id, icon_id, created_at, updated_at) values
+(uuid_generate_v4(), 'c7094328-7ade-40e5-86e0-b4f6aae1c9a9', 'Groceries', 'Monthly groceries', (select id from public.colors where name = 'Red'), (select id from public.icons where name = 'Shopping Cart'), now(), now()),
+(uuid_generate_v4(), 'c7094328-7ade-40e5-86e0-b4f6aae1c9a9', 'Utilities', 'Monthly utilities', (select id from public.colors where name = 'Blue'), (select id from public.icons where name = 'Shopping Cart'), now(), now());
