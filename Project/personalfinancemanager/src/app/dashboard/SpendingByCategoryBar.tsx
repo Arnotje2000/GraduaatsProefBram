@@ -62,7 +62,7 @@ export default function SpendingByCategoryBar({ transactions }: { transactions: 
     borderWidth: 1,
     barPercentage: 1.0,
     categoryPercentage: 1.0,
-    barThickness: 24,
+    barThickness: 48,
   }));
 
   const data = {

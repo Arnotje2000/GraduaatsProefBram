@@ -33,7 +33,6 @@ export async function getSubscriptionsForUser(): Promise<Subscription[]> {
 }
 
 export async function createSubscription(
-  transactionId: string | null,
   name: string,
   description: string | null,
   amount: number,
@@ -54,7 +53,6 @@ export async function createSubscription(
     .from('subscriptions')
     .insert({
       user_id: user.id,
-      transaction_id: transactionId,
       name,
       description,
       amount,
