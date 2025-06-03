@@ -2,29 +2,261 @@
 %% Methodologie
 %%=============================================================================
 
+% Configure minted package
+\usepackage{minted}
+\usepackage{bookmark}
+\setminted{
+    frame=single,
+    framesep=2mm,
+    baselinestretch=1.2,
+    fontsize=\small,
+    breaklines=true,
+    breakanywhere=true,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    numbersep=5pt,
+    bgcolor=gray!10
+}
+
 \chapter{\IfLanguageName{dutch}{Methodologie}{Methodology}}%
 \label{ch:methodologie}
 
-%% TODO: In dit hoofstuk geef je een korte toelichting over hoe je te werk bent
-%% gegaan. Verdeel je onderzoek in grote fasen, en licht in elke fase toe wat
-%% de doelstelling was, welke deliverables daar uit gekomen zijn, en welke
-%% onderzoeksmethoden je daarbij toegepast hebt. Verantwoord waarom je
-%% op deze manier te werk gegaan bent.
-%% 
-%% Voorbeelden van zulke fasen zijn: literatuurstudie, opstellen van een
-%% requirements-analyse, opstellen long-list (bij vergelijkende studie),
-%% selectie van geschikte tools (bij vergelijkende studie, "short-list"),
-%% opzetten testopstelling/PoC, uitvoeren testen en verzamelen
-%% van resultaten, analyse van resultaten, ...
-%%
-%% !!!!! LET OP !!!!!
-%%
-%% Het is uitdrukkelijk NIET de bedoeling dat je het grootste deel van de corpus
-%% van je graduaatsproef in dit hoofstuk verwerkt! Dit hoofdstuk is eerder een
-%% kort overzicht van je plan van aanpak.
-%%
-%% Maak voor elke fase (behalve het literatuuronderzoek) een NIEUW HOOFDSTUK aan
-%% en geef het een gepaste titel.
+Dit hoofdstuk beschrijft de methodologie die is toegepast bij de ontwikkeling van het Personal Finance Management Systeem. De aanpak is opgedeeld in verschillende fasen, elk met specifieke doelstellingen.
 
-\lipsum[21-25]
+\section{Onderzoeksfases}
+
+Het project is opgedeeld in vijf hoofdpunten: literatuurstudie en marktanalyse, systeemontwerp, implementatie, en tenslotte testen en evaluatie. Deze fasen volgen elkaar op en zorgen voor een gestructureerde aanpak van het project.
+
+\section{Literatuurstudie en Marktanalyse}
+
+De eerste fase bestond uit een literatuurstudie, zoals beschreven in Hoofdstuk~\ref{ch:stand-van-zaken}. Tijdens deze fase werd de focus gericht op het verwerven van inzicht in bestaande PFMS oplossingen, het analyseren van technologische mogelijkheden, het identificeren van best practices, en het onderzoeken van Belgische marktspecificaties. Deze analyse resulteerde in een gedetailleerd overzicht van de stand van zaken en een onderbouwde keuze voor de te gebruiken technologieën.
+
+\section{Systeemontwerp}
+
+Het systeemontwerp is opgedeeld in drie hoofdcomponenten: architectuur, interface design en beveiligingsontwerp. Voor de architectuur hebben we gekozen voor een moderne stack met Next.js voor de frontend en Supabase voor de backend, inclusief een zorgvuldig ontworpen database structuur en API architectuur. Er is specifieke aandacht voor responsive design en een intuïtieve navigatiestructuur.
+
+\section{Implementatie}
+
+De implementatiefase is uitgevoerd volgens een iteratieve aanpak, waarbij er gebruik wordt gemaakt van moderne ontwikkelpraktijken en tools. Voor de frontend hebben we gekozen voor Next.js 15 met Page Router (Page router is meer geschikt voor dit ontwerp omdat het eerder kleinschalig is), TypeScript voor type-veilige code en Tailwind CSS voor styling. De backend is gebouwd op Supabase als Backend-as-a-Service oplossing, met PostgreSQL als database, Row Level Security voor data bescherming, en Supabase Auth voor authenticatie. Voor de ontwikkeling hebben we gebruik gemaakt van Devops voor versiebeheer en code hosting.
+
+De implementatie is uitgevoerd in vier fasen. De eerste fase richtte zich op project setup en basis infrastructuur, waaronder het opzetten van het Next.js project, configureren van Supabase, implementeren van basis authenticatie. In de tweede fase hebben we de core functionaliteiten ontwikkeld, zoals het database schema, bankintegratie, transactie management, budget functionaliteit en abonnement tracking. De derde fase was gericht op de gebruikersinterface, met de ontwikkeling van responsive layouts, dashboard, transactie overzicht, budget visualisaties en abonnement management interface. De laatste fase concentreerde zich op integratie en beveiliging, met implementatie van Row Level Security.
+
+De codebase is georganiseerd in een modulaire structuur met aparte directories voor components, features, lib, API, types en styles. Het database schema is opgebouwd rond zes hoofdtabellen: Users, Accounts, Transactions, Budgets, Subscriptions en Categories. De API volgt REST principes met endpoints voor auth, accounts, transactions, budgets, subscriptions en analytics. Voor de beveiliging hebben we JWT-based authenticatie, Row Level Security, API rate limiting, input validatie, CORS configuratie en data encryptie geïmplementeerd.
+
+Een belangrijk onderdeel van de implementatie is de budgetfunctionaliteit. Hieronder worden de belangrijkste codefragmenten besproken die samen de basis vormen van het budgetbeheer in de applicatie. er wordt voorlopig gekozen voor budget ipv abonnement omdat het nog niet volledig is ontwikkeld.
+
+% --- 1. Ophalen van budgetten ---
+De API voor het ophalen van budgetten maakt gebruik van Supabase's querymogelijkheden om gerelateerde data op te halen:
+
+\begin{minted}[frame=lines,framesep=2mm,baselinestretch=1.2,fontsize=\footnotesize,linenos]{typescript}
+export async function getBudgets(userId: string) {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from('budgets')
+    .select(`
+      *,
+      category:categories(
+        id,
+        name,
+        color:colors(
+          name,
+          hex_value
+        ),
+        icon:icons(
+          name,
+          path
+        )
+      )
+    `)
+    .eq('user_id', userId)
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    return [];
+  }
+
+  return data;
+}
+\end{minted}
+\captionof{listing}{Ophalen van budgetten voor een gebruiker}
+\label{lst:get-budgets}
+
+% --- 2. Berekenen van budgetvoortgang ---
+Voor het berekenen van de voortgang van een budget wordt de volgende functie gebruikt:
+
+\begin{minted}[frame=lines,framesep=2mm,baselinestretch=1.2,fontsize=\footnotesize,linenos]{typescript}
+export async function getBudgetProgress(budgetId: string) {
+  const supabase = await createClient();
+  
+  const { data: budget } = await supabase
+    .from('budgets')
+    .select('*')
+    .eq('id', budgetId)
+    .single();
+
+  const { data: transactions } = await supabase
+    .from('transactions')
+    .select('amount')
+    .eq('category_id', budget.category_id)
+    .gte('date', budget.start_date)
+    .lte('date', budget.end_date);
+
+  const totalSpent = transactions.reduce((sum, transaction) => 
+    sum + Math.abs(transaction.amount), 0);
+  const progress = Math.round((totalSpent / budget.amount) * 100);
+
+  return {
+    totalSpent: -totalSpent,
+    progress: Math.min(progress, 100),
+    budgetAmount: budget.amount
+  };
+}
+\end{minted}
+\captionof{listing}{Berekenen van de voortgang van een budget}
+\label{lst:get-budget-progress}
+
+% --- 3. Authenticatie en ophalen van de gebruiker ---
+Om budgetten te kunnen beheren, moet de applicatie weten welke gebruiker is ingelogd. Dit gebeurt via Supabase-authenticatie. Onderstaande functie controleert of er een gebruiker is ingelogd en haalt de gebruikersinformatie op:
+
+\begin{minted}[frame=lines,framesep=2mm,baselinestretch=1.2,fontsize=\footnotesize,linenos]{typescript}
+export async function getBudgetsForUser() {
+  const supabase = await createClient()
+  const { data: userData } = await supabase.auth.getUser()
+  
+  if (!userData?.user) {
+    return []
+  }
+  // ...
+}
+\end{minted}
+\captionof{listing}{Authenticatie en ophalen van de ingelogde gebruiker}
+\label{lst:auth-get-user}
+
+% --- 4. Aanmaken en updaten van budgetten ---
+Het aanmaken en bijwerken van budgetten gebeurt via onderstaande functies. Ze controleren eerst of de gebruiker is ingelogd en voeren daarna de gewenste database-operatie uit. Dit zorgt ervoor dat alleen geauthenticeerde gebruikers hun eigen budgetten kunnen beheren:
+
+\begin{minted}[frame=lines,framesep=2mm,baselinestretch=1.2,fontsize=\footnotesize,linenos]{typescript}
+export async function createBudget(budget: any) {
+  const supabase = await createClient()
+  const { data: userData } = await supabase.auth.getUser()
+  
+  if (!userData?.user) {
+    throw new Error('User not authenticated')
+  }
+
+  const { data, error } = await supabase
+    .from('budgets')
+    .insert({
+      ...budget,
+      user_id: userData.user.id
+    })
+    .select()
+    .single()
+
+  if (error) {
+    throw new Error('Failed to create budget')
+  }
+
+  return data
+}
+
+export async function updateBudget(id: string, budget: any) {
+  const supabase = await createClient()
+  const { data: userData } = await supabase.auth.getUser()
+  
+  if (!userData?.user) {
+    throw new Error('User not authenticated')
+  }
+
+  const { data, error } = await supabase
+    .from('budgets')
+    .update(budget)
+    .eq('id', id)
+    .eq('user_id', userData.user.id)
+    .select()
+    .single()
+
+  if (error) {
+    throw new Error('Failed to update budget')
+  }
+
+  return data
+}
+\end{minted}
+\captionof{listing}{Aanmaken en updaten van budgetten}
+\label{lst:create-update-budget}
+
+% --- 5. Hoofdcomponent van de budgetpagina ---
+De hoofdcomponent van de budgetpagina zorgt voor de authenticatie, het ophalen van de budgetten en het tonen van de juiste interface. Dit fragment toont hoe de gebruiker wordt gecontroleerd en hoe de budgetten worden opgehaald en weergegeven:
+
+\begin{minted}[frame=lines,framesep=2mm,baselinestretch=1.2,fontsize=\footnotesize,linenos]{typescript}
+export default async function BudgetsPage() {
+  const supabase = await createClient();
+  const { data: userData, error: userError } = await supabase.auth.getUser();
+  if (userError || !userData?.user) {
+    redirect("/login");
+  }
+
+  const budgets = await getBudgetsForUser();
+
+  return (
+    <div className="flex h-screen bg-gray-50">
+      {/* Sidebar en TopBar */}
+      <BudgetList budgets={budgets} />
+    </div>
+  );
+}
+\end{minted}
+\captionof{listing}{Hoofdcomponent van de budgetpagina: authenticatie en tonen van budgetten}
+\label{lst:budgetspage-main}
+
+\subsection{Visueel ontwerp en gebruikerservaring}
+
+Het visuele ontwerp van de applicatie speelt een cruciale rol in de gebruikservaring. In deze sectie worden de belangrijkste schermen besproken, elk met hun specifieke functionaliteit en rol binnen de applicatie.
+
+Het centrale punt van de applicatie is het dashboard (zie Figuur~\ref{fig:dashboard}), waar de gebruiker een overzicht krijgt van alle relevante financiële data. Vanaf het dashboard kan men via de sidebar eenvoudig navigeren naar andere pagina's, zoals het transactieoverzicht, de budgetten of de portemonnee, voor meer gedetailleerde informatie.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.8\textwidth]{GP-Dashboard.png}
+  \caption[Dashboard van de applicatie]{Dashboard van de applicatie. Dit scherm biedt een overzicht van de belangrijkste financiële statistieken, recente transacties en snelkoppelingen naar kernfunctionaliteiten. De gebruiker kan vanaf hier of via de sidebar navigeren naar andere onderdelen van de applicatie voor meer details.}
+  \label{fig:dashboard}
+\end{figure}
+
+In het budgettenoverzicht (zie Figuur~\ref{fig:budgetten}) kunnen gebruikers nieuwe budgetten toevoegen, bestaande budgetten aanpassen of verwijderen, en de voortgang van elk budget opvolgen. Zo krijgt de gebruiker direct inzicht in hoeveel van een bepaald budget reeds is gebruikt en hoeveel er nog beschikbaar is.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.8\textwidth]{GP-Budgetten.png}
+  \caption[Overzicht van budgetten]{Overzicht van budgetten. Gebruikers kunnen hier budgetten toevoegen, aanpassen of verwijderen en zien in één oogopslag de voortgang van elk budget.}
+  \label{fig:budgetten}
+\end{figure}
+
+Het transactieoverzicht (zie Figuur~\ref{fig:transactions}) toont een gedetailleerde lijst van alle inkomende en uitgaande transacties. Per transactie wordt extra informatie weergegeven, zoals het bedrag, de datum, de categorie en een korte omschrijving. Gebruikers kunnen filteren op categorie, periode of bedrag, wat het eenvoudig maakt om uitgavenpatronen te analyseren.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.8\textwidth]{GP-Transactions.png}
+  \caption[Transactieoverzicht]{Transactieoverzicht. Hier worden alle transacties van de gebruiker opgelijst, met details zoals bedrag, datum, categorie en omschrijving.}
+  \label{fig:transactions}
+\end{figure}
+
+In het portemonnee-scherm (zie Figuur~\ref{fig:portemonnee}) worden de verschillende accounts van de gebruiker weergegeven, inclusief de gekoppelde kaarten en rekeningnummers. Dit scherm geeft een overzicht van het actuele saldo per account en een visuele representatie van de verdeling van het budget over verschillende categorieën.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.5\textwidth]{GP-Portemonnee.png}
+  \caption[Portemonnee-icoon en saldo]{Portemonnee-scherm. Hier ziet de gebruiker een overzicht van zijn of haar accounts, gekoppelde kaarten en rekeningnummers, samen met het actuele saldo en de verdeling van het budget.}
+  \label{fig:portemonnee}
+\end{figure}
+
+\section{Testen en Evaluatie}
+
+De testfase bestond uit twee punten, de API-testen via Postman en het testen van de website door een extern persoon die geen achtergrond heeft in IT.
+
+\section{Kwaliteitsborging}
+
+Gedurende het hele project zijn verschillende maatregelen genomen om de kwaliteit te waarborgen. Deze omvatten code reviews en pair programming, continue integratie en deployment, automatische testing, uitgebreide documentatie en zorgvuldig versiebeheer. Deze methodologie heeft geresulteerd in een gestructureerde aanpak voor de ontwikkeling van het Personal Finance Management Systeem, waarbij elke fase zorgvuldig is gepland en uitgevoerd om een hoogwaardig eindproduct te garanderen.
+
+
 

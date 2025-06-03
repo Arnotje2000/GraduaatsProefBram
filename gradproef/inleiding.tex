@@ -5,46 +5,58 @@
 \chapter{\IfLanguageName{dutch}{Inleiding}{Introduction}}%
 \label{ch:inleiding}
 
-De inleiding moet de lezer net genoeg informatie verschaffen om het onderwerp te begrijpen en in te zien waarom de onderzoeksvraag de moeite waard is om te onderzoeken. In de inleiding ga je literatuurverwijzingen beperken, zodat de tekst vlot leesbaar blijft. Je kan de inleiding verder onderverdelen in secties als dit de tekst verduidelijkt. Zaken die aan bod kunnen komen in de inleiding~\autocite{Pollefliet2011}:
-
-\begin{itemize}
-  \item context, achtergrond
-  \item afbakenen van het onderwerp
-  \item verantwoording van het onderwerp, methodologie
-  \item probleemstelling
-  \item onderzoeksdoelstelling
-  \item onderzoeksvraag
-  \item \ldots
-\end{itemize}
-
 \section{\IfLanguageName{dutch}{Probleemstelling}{Problem Statement}}%
 \label{sec:probleemstelling}
 
-Uit je probleemstelling moet duidelijk zijn dat je onderzoek een meerwaarde heeft voor een concrete doelgroep. De doelgroep moet goed gedefinieerd en afgelijnd zijn. Doelgroepen als ``bedrijven,'' ``KMO's'', systeembeheerders, enz.~zijn nog te vaag. Als je een lijstje kan maken van de personen/organisaties die een meerwaarde zullen vinden in deze bachelorproef (dit is eigenlijk je steekproefkader), dan is dat een indicatie dat de doelgroep goed gedefinieerd is. Dit kan een enkel bedrijf zijn of zelfs één persoon (je co-promotor/opdrachtgever).
+Zoals eerder vermeld zijn er in het huidige digitale tijdperk zijn abonnementen en maandelijkse betalingen een integraal onderdeel geworden van ons dagelijks leven. Met de evolutie van het digitale tijdperk winnen abonnementsmodellen aan populariteit~\autocite{Ondernemersmagazine2024}. Van streamingdiensten en softwarelicenties tot fitnessabonnementen en verzekeringen, consumenten hebben te maken met een groeiend aantal terugkerende betalingen. Deze ontwikkeling brengt echter aanzienlijke uitdagingen met zich mee:
+
+\begin{itemize}
+    \item Het overzicht behouden over verschillende abonnementen en hun vervaldatums wordt steeds complexer
+    \item Maandelijkse betalingen worden vaak automatisch afgeschreven, waardoor het moeilijk is om een goed beeld te krijgen van de totale maandelijkse uitgaven
+    \item Het ontdekken van onnodige of eventuele dubbele abonnementen is tijdrovend
+    \item Het ontbreken van een algemeen systeem om alle financiële verplichtingen te beheren leidt tot inefficiëntie en mogelijke financiële risico's
+    \item De versnippering van betalingsinformatie over verschillende platformen en bankrekeningen maakt het moeilijk om een geheel beeld te krijgen van iemands financiële situatie
+\end{itemize}
+
+Deze problematiek wordt nog versterkt door het feit dat veel diensten tegenwoordig werken met een abonnementsmodel, wat resulteert in een exponentiële toename van het aantal terugkerende betalingen dat een individu moet beheren. Uit onderzoek blijkt dat tot 70\% van de consumenten abonnementen heeft waar ze zich niet bewust van zijn of die ze nauwelijks gebruiken~\autocite{George2024}. Dit leidt tot een groeiende behoefte aan een gestructureerde en gebruiksvriendelijke oplossing die mensen helpt hun financiële verplichtingen effectief te beheren.
 
 \section{\IfLanguageName{dutch}{Onderzoeksvraag}{Research question}}%
 \label{sec:onderzoeksvraag}
 
-Wees zo concreet mogelijk bij het formuleren van je onderzoeksvraag. Een onderzoeksvraag is trouwens iets waar nog niemand op dit moment een antwoord heeft (voor zover je kan nagaan). Het opzoeken van bestaande informatie (bv. ``welke tools bestaan er voor deze toepassing?'') is dus geen onderzoeksvraag. Je kan de onderzoeksvraag verder specifiëren in deelvragen. Bv.~als je onderzoek gaat over performantiemetingen, dan 
+De centrale onderzoeksvraag van deze graduaatsproef luidt:
+
+\begin{quote}
+Hoe kan een webgebaseerde personal finance manager worden ontwikkeld die gebruikers in staat stelt hun financiële gegevens te integreren, budgetten te beheren en inzicht te krijgen in hun maandelijkse uitgaven, met bijzondere aandacht voor abonnementen en terugkerende betalingen?
+\end{quote}
+
+Deze hoofdvraag kan worden opgesplitst in de volgende deelvragen:
+
+\begin{enumerate}
+    \item Welke technieken en methoden zijn beschikbaar voor het veilig integreren van bankgegevens in een webapplicatie?
+    \item Hoe kan een gebruiksvriendelijke interface worden ontworpen die een duidelijk overzicht biedt van verschillende financiële aspecten (budgetten, abonnementen, maandelijkse uitgaven)?
+    \item Welke functionaliteiten zijn essentieel voor effectief budgetbeheer en hoe kunnen deze worden geïmplementeerd?
+    \item Hoe kan het systeem gebruikers helpen bij het identificeren en optimaliseren van hun abonnementen en terugkerende betalingen?
+\end{enumerate}
 
 \section{\IfLanguageName{dutch}{Onderzoeksdoelstelling}{Research objective}}%
 \label{sec:onderzoeksdoelstelling}
 
-Wat is het beoogde resultaat van je graduaatsproef? Wat zijn de criteria voor succes? Beschrijf die zo concreet mogelijk. Gaat het bv.\ om een proof-of-concept, een prototype, een verslag met aanbevelingen, een vergelijkende studie, enz.
+Het doel van deze graduaatsproef is het ontwikkelen van een functionele webapplicatie voor persoonlijk financieel beheer die aan de volgende criteria voldoet:
+
+\begin{itemize}
+    \item Een veilige en betrouwbare integratie met bankgegevens (hoewel dit niet in de website aanwezig is, is dit wel een belangrijke factor)
+    \item Een intuïtieve gebruikersinterface die complexe financiële informatie toegankelijk maakt
+    \item Functionaliteit voor het instellen en bijhouden van persoonlijke budgetten
+    \item Een overzichtelijk dashboard voor het monitoren van abonnementen en terugkerende betalingen
+\end{itemize}
+
+De applicatie moet niet alleen technisch solide zijn, maar ook voldoen aan moderne webstandaarden en beveiligingseisen. Het eindresultaat moet een bruikbaar product zijn dat daadwerkelijk waarde toevoegt aan het dagelijks financieel beheer van gebruikers.
 
 \section{\IfLanguageName{dutch}{Opzet van deze graduaatsproef}{Structure of this associate thesis}}%
 \label{sec:opzet-graduaatsproef}
 
-% Het is gebruikelijk aan het einde van de inleiding een overzicht te
-% geven van de opbouw van de rest van de tekst. Deze sectie bevat al een aanzet
-% die je kan aanvullen/aanpassen in functie van je eigen tekst.
-
 De rest van deze graduaatsproef is als volgt opgebouwd:
 
-In Hoofdstuk~\ref{ch:stand-van-zaken} wordt een overzicht gegeven van de stand van zaken binnen het onderzoeksdomein, op basis van een literatuurstudie.
+In Hoofdstuk 2 wordt een overzicht gegeven van de stand van zaken binnen het onderzoeksdomein, op basis van een literatuurstudie die al in het voorstel aan bod kwam. Hierbij wordt aandacht besteed aan bestaande oplossingen voor financieel beheer, beschikbare bankintegratietechnologieën en best practices op het gebied van webapplicatie-ontwikkeling. In Hoofdstuk 3 wordt de methodologie toegelicht en worden de gebruikte onderzoekstechnieken besproken om een antwoord te kunnen formuleren op de onderzoeksvragen. Hierbij wordt ingegaan op de gekozen ontwikkelmethodologie, gebruikte technologieën en het testproces. Verder in dat hoofdstuk wordt het ontwerp van de applicatie beschreven, inclusief de architectuur, datamodel, gebruikersinterface en beveiligingsmaatregelen. 
 
-In Hoofdstuk~\ref{ch:methodologie} wordt de methodologie toegelicht en worden de gebruikte onderzoekstechnieken besproken om een antwoord te kunnen formuleren op de onderzoeksvragen.
-
-% TODO: Vul hier aan voor je eigen hoofstukken, één of twee zinnen per hoofdstuk
-
-In Hoofdstuk~\ref{ch:conclusie}, tenslotte, wordt de conclusie gegeven en een antwoord geformuleerd op de onderzoeksvragen. Daarbij wordt ook een aanzet gegeven voor toekomstig onderzoek binnen dit domein.
+In Hoofdstuk 4, tenslotte, wordt de conclusie gegeven en een antwoord geformuleerd op de onderzoeksvragen. Daarbij wordt ook een aanzet gegeven voor toekomstig onderzoek binnen dit domein en mogelijke verbeteringen aan de applicatie.

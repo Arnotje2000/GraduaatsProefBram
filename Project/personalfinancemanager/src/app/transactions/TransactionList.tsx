@@ -170,6 +170,12 @@ export default function TransactionList({ transactions = [] }: TransactionListPr
   // Calculate total pages based on filtered transactions
   const totalPages = Math.ceil(filteredTransactions.length / transactionsPerPage);
 
+  const getAmountColor = (typeId: string) => {
+    return typeId === '562090fd-6827-4d09-acad-7246dddd1261' // Income type ID
+      ? 'text-green-600'
+      : 'text-red-600';
+  };
+
   return (
     <div className="py-6 px-6">
       <div className="flex justify-between my-4">
@@ -252,18 +258,20 @@ export default function TransactionList({ transactions = [] }: TransactionListPr
                     {formatDate(transaction.date)}
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm">
-                    <span className={`font-medium ${transaction.amount < 0 ? 'text-red-600' : 'text-green-600'}`}>
-                      {formatCurrency(transaction.amount)}
+                    <span className={getAmountColor(transaction.type_id)}>
+                      {transaction.amount.toFixed(2)} €
                     </span>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
                     {transaction.description}
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                    {`${transaction.paymentMethod?.name} ${formatCardNumber(transaction.paymentMethod?.card_number || '')} ${transaction.paymentMethod?.provider?.name} `}
+                    {transaction.paymentMethod?.name
+                      ? `${transaction.paymentMethod.name} ${formatCardNumber(transaction.paymentMethod.card_number || '')} ${transaction.paymentMethod.provider?.name || ''}`.trim()
+                      : ''}
                   </td>   
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                    {transaction.paymentMethod?.account?.name}
+                    {transaction.account?.name || ''}
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                     {transaction.category?.name}

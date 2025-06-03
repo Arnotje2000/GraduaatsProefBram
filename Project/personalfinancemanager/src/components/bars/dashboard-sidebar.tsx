@@ -4,12 +4,13 @@ import React from 'react';
 import { logout } from '@/app/dashboard/action';
 import Wallet from '../icons/Wallet';
 import BudgetIcon from '../icons/BudgetIcon';
+import Subs from '../icons/Subs';
 import { useRouter } from 'next/navigation';
 
 interface SidebarProps {
   avatarUrl?: string;
   fullName?: string;
-  activePage: 'dashboard' | 'wallet' | 'transactions' | 'budgets' | 'profile';
+  activePage: 'dashboard' | 'wallet' | 'transactions' | 'budgets' | 'subscriptions' | 'profile';
 }
 
 const Sidebar: React.FC<SidebarProps> = ({ avatarUrl, fullName, activePage }) => {
@@ -55,6 +56,15 @@ const Sidebar: React.FC<SidebarProps> = ({ avatarUrl, fullName, activePage }) =>
               >
                 <BudgetIcon />
                 <span className="ms-3">Budgetten</span>
+              </a>
+            </li>
+            <li>
+              <a 
+                href="/subscriptions" 
+                className={`flex items-center p-3 rounded-md dark:text-white group ${activePage === 'subscriptions' ? 'bg-[var(--color-3)]' : 'bg-[var(--color-1)]'} hover:bg-[var(--color-3)]`}
+              >
+                <Subs />
+                <span className="ms-3">Abonnementen</span>
               </a>
             </li>           
           </ul>

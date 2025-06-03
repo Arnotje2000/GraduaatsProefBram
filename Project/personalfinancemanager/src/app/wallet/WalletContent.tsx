@@ -18,6 +18,8 @@ import { arrayMove, SortableContext, sortableKeyboardCoordinates, useSortable, v
 import { CSS } from '@dnd-kit/utilities';
 import Link from 'next/link';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import { createClient } from "@/utils/supabase/client";
+import { getAccountsWithTransactions } from "@/API/WalletPage";
 
 const formatCurrency = (amount: number, currency: string) => {
   return new Intl.NumberFormat('nl-NL', {
@@ -69,8 +71,8 @@ function AccountCard({ account }: {
         {paymentMethods.slice(0, maxSlots).map((method) => (
           <div key={method.id} className="flex items-center gap-3 h-[72px]">
             <img
-              src={method.provider.icon.path}
-              alt={method.provider.icon.name}
+              src={method.provider.icon?.path || '/fallback.png'}
+              alt={method.provider.icon?.name || 'icon'}
               className="w-20 h-14 rounded-md border border-gray-300 p-2"
             />
             <span className="text-xl font-bold text-black font-mono">
@@ -107,7 +109,8 @@ function RecentTransactionsCard({ account }: {
       id: string; 
       amount: number; 
       description: string; 
-      date: string; 
+      date: string;
+      type_id: string;
       payment_method: { id: string; name: string; } 
     }>;
     currency: { code: string };
@@ -126,6 +129,12 @@ function RecentTransactionsCard({ account }: {
 }) {
   const recentTransactions = account.transactions.slice(0, 6);
 
+  const getAmountColor = (typeId: string) => {
+    return typeId === '562090fd-6827-4d09-acad-7246dddd1261' // Income type ID
+      ? 'text-green-600'
+      : 'text-red-600';
+  };
+
   return (
     <div className="bg-white p-6 rounded-lg shadow-md h-[300px] text-black w-2/3">
       <h3 className="text-lg font-semibold mb-4">Recente Transacties</h3>
@@ -143,8 +152,6 @@ function RecentTransactionsCard({ account }: {
             <tbody className="divide-y divide-gray-200">
               {recentTransactions.map((transaction) => {
                 const paymentMethod = account.payment_methods.find(m => m.id === transaction.payment_method?.id);
-                console.log('Transaction:', transaction.id, 'Payment Method ID:', transaction.payment_method?.id);
-                console.log('Found Payment Method:', paymentMethod);
                 
                 return (
                   <tr key={transaction.id}>
@@ -164,10 +171,16 @@ function RecentTransactionsCard({ account }: {
                       )}
                     </td>
                     <td className="px-4 py-2 text-sm text-gray-500">
-                      {new Date(transaction.date).toLocaleDateString('nl-NL')}
+                      {(() => {
+                        try {
+                          return new Date(transaction.date).toISOString().split('T')[0];
+                        } catch {
+                          return '';
+                        }
+                      })()}
                     </td>
                     <td className="px-4 py-2 text-sm">
-                      <span className={`font-medium ${transaction.amount < 0 ? 'text-red-600' : 'text-green-600'}`}>
+                      <span className={`font-medium ${getAmountColor(transaction.type_id)}`}>
                         {formatCurrency(transaction.amount, account.currency.code)}
                       </span>
                     </td>
@@ -205,27 +218,28 @@ interface ExtendedAccount extends Account {
     name: string;
     path: string;
   };
-    payment_methods: Array<{
-      id: string;
-      name: string;
-      card_number: string;
-      provider: {
-        icon: {
-          path: string;
-          name: string;
-        }
+  payment_methods: Array<{
+    id: string;
+    name: string;
+    card_number: string;
+    provider: {
+      icon: {
+        path: string;
+        name: string;
       }
-    }>;
-    transactions: Array<{
-      id: string;
-      amount: number;
-      description: string;
-      date: string;
+    }
+  }>;
+  transactions: Array<{
+    id: string;
+    amount: number;
+    description: string;
+    date: string;
+    type_id: string;
     payment_method: {
       id: string;
       name: string;
     }
-    }>;
+  }>;
 }
 
 interface WalletContentProps {
@@ -246,6 +260,12 @@ function SortableCard({ account, onEdit }: { account: ExtendedAccount, onEdit: (
     transition,
     width: 'calc((100% - 48px) / 3)',
     flexShrink: 0,
+  };
+
+  const getAmountColor = (typeId: string) => {
+    return typeId === '562090fd-6827-4d09-acad-7246dddd1261' // Income type ID
+      ? 'text-green-600'
+      : 'text-red-600';
   };
 
   return (
@@ -293,8 +313,8 @@ function SortableCard({ account, onEdit }: { account: ExtendedAccount, onEdit: (
               {account.payment_methods.map((method) => (
                 <div key={method.id} className="flex items-center gap-2">
                   <img
-                    src={method.provider.icon.path}
-                    alt={method.provider.icon.name}
+                    src={method.provider.icon?.path || '/fallback.png'}
+                    alt={method.provider.icon?.name || 'icon'}
                     className="w-8 h-6 object-contain"
                   />
                   <span>{method.card_number.replace(/(\d{4})/g, '$1 ').trim()}</span>
@@ -340,13 +360,16 @@ function SortableCard({ account, onEdit }: { account: ExtendedAccount, onEdit: (
                                 )}
                               </td>
                               <td className="px-3 py-2 text-xs text-gray-500 whitespace-nowrap">
-                                {new Date(transaction.date).toLocaleDateString('nl-NL', {
-                                  day: '2-digit',
-                                  month: '2-digit',
-                                })}
+                                {(() => {
+                                  try {
+                                    return new Date(transaction.date).toISOString().split('T')[0];
+                                  } catch {
+                                    return '';
+                                  }
+                                })()}
                               </td>
                               <td className="px-3 py-2 text-xs whitespace-nowrap">
-                                <span className={`font-medium ${transaction.amount < 0 ? 'text-red-600' : 'text-green-600'}`}>
+                                <span className={`font-medium ${getAmountColor(transaction.type_id)}`}>
                                   {formatCurrency(transaction.amount, account.currency.code)}
                                 </span>
                               </td>
@@ -415,6 +438,7 @@ export default function WalletContent({ accounts }: WalletContentProps) {
     payment_method_ids: [] as string[]
   });
   const [sortedAccounts, setSortedAccounts] = useState(accounts);
+  const [localAccounts, setLocalAccounts] = useState(accounts);
 
   const sensors = useSensors(
     useSensor(PointerSensor),
@@ -422,6 +446,51 @@ export default function WalletContent({ accounts }: WalletContentProps) {
       coordinateGetter: sortableKeyboardCoordinates,
     })
   );
+
+  // Add real-time subscription
+  useEffect(() => {
+    const supabase = createClient();
+
+    // Subscribe to changes in the transactions table
+    const channel = supabase
+      .channel('transactions_changes')
+      .on(
+        'postgres_changes',
+        {
+          event: '*',
+          schema: 'public',
+          table: 'transactions'
+        },
+        async (payload) => {
+          try {
+            const { data: userData } = await supabase.auth.getUser();
+            if (userData?.user) {
+              const updatedAccounts = await getAccountsWithTransactions(userData.user.id);
+              setLocalAccounts(updatedAccounts);
+              setSortedAccounts(updatedAccounts);
+            }
+          } catch (error) {
+            console.error('Error updating accounts:', error);
+          }
+        }
+      )
+      .subscribe((status) => {
+        if (status === 'SUBSCRIBED') {
+          console.log('Successfully subscribed to transactions changes');
+        }
+      });
+
+    // Cleanup subscription on component unmount
+    return () => {
+      channel.unsubscribe();
+    };
+  }, []);
+
+  // Update localAccounts when accounts prop changes
+  useEffect(() => {
+    setLocalAccounts(accounts);
+    setSortedAccounts(accounts);
+  }, [accounts]);
 
   // Load account types when component mounts
   useEffect(() => {
@@ -706,8 +775,8 @@ export default function WalletContent({ accounts }: WalletContentProps) {
                     >
                       <div className="flex items-center gap-2">
                         <img
-                          src={method.provider.icon.path}
-                          alt={method.provider.icon.name}
+                          src={method.provider.icon?.path || '/fallback.png'}
+                          alt={method.provider.icon?.name || 'icon'}
                           className="w-10 h-7 object-contain"
                         />
                         <span className="text-sm text-gray-900 font-mono">
@@ -764,8 +833,8 @@ export default function WalletContent({ accounts }: WalletContentProps) {
                         >
                           <div className="flex items-center gap-2">
                             <img
-                              src={method.provider.icon.path}
-                              alt={method.provider.icon.name}
+                              src={method.provider.icon?.path || '/fallback.png'}
+                              alt={method.provider.icon?.name || 'icon'}
                               className="w-10 h-7 object-contain"
                             />
                             <span className="text-sm text-gray-900 font-mono">

@@ -155,6 +155,56 @@ export interface Database {
           updated_at?: string
         }
       }
+      subscriptions: {
+        Row: {
+          id: string
+          user_id: string
+          transaction_id: string
+          name: string
+          description: string | null
+          amount: number
+          frequency: 'daily' | 'weekly' | 'monthly' | 'yearly'
+          start_date: string
+          end_date: string | null
+          is_active: boolean
+          category_id: string | null
+          payment_method_id: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          user_id: string
+          transaction_id: string
+          name: string
+          description?: string | null
+          amount: number
+          frequency: 'daily' | 'weekly' | 'monthly' | 'yearly'
+          start_date: string
+          end_date?: string | null
+          is_active?: boolean
+          category_id?: string | null
+          payment_method_id?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          transaction_id?: string
+          name?: string
+          description?: string | null
+          amount?: number
+          frequency?: 'daily' | 'weekly' | 'monthly' | 'yearly'
+          start_date?: string
+          end_date?: string | null
+          is_active?: boolean
+          category_id?: string | null
+          payment_method_id?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+      }
       budgets: {
         Row: {
           id: string

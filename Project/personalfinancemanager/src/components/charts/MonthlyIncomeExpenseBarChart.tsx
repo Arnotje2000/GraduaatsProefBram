@@ -17,11 +17,18 @@ interface Transaction {
   date: string;
 }
 
-interface MonthlyIncomeExpenseBarChartProps {
-  transactions: Transaction[];
+interface Subscription {
+  amount: number;
+  start_date: string;
+  frequency: 'daily' | 'weekly' | 'monthly' | 'yearly';
 }
 
-const MonthlyIncomeExpenseBarChart: React.FC<MonthlyIncomeExpenseBarChartProps> = ({ transactions }) => {
+interface MonthlyIncomeExpenseBarChartProps {
+  transactions: Transaction[];
+  subscriptions: Subscription[];
+}
+
+const MonthlyIncomeExpenseBarChart: React.FC<MonthlyIncomeExpenseBarChartProps> = ({ transactions, subscriptions }) => {
   // Get last 5 months labels
   const now = new Date();
   const months = Array.from({ length: 5 }, (_, i) => subMonths(now, 4 - i));
@@ -30,6 +37,7 @@ const MonthlyIncomeExpenseBarChart: React.FC<MonthlyIncomeExpenseBarChartProps> 
   // Calculate totals per month
   const incomePerMonth = Array(5).fill(0);
   const expensePerMonth = Array(5).fill(0);
+  const subscriptionExpensePerMonth = Array(5).fill(0);
 
   transactions.forEach((t) => {
     const tDate = new Date(t.date);
@@ -40,6 +48,21 @@ const MonthlyIncomeExpenseBarChart: React.FC<MonthlyIncomeExpenseBarChartProps> 
       ) {
         if (t.amount > 0) incomePerMonth[i] += t.amount;
         if (t.amount < 0) expensePerMonth[i] += Math.abs(t.amount);
+      }
+    }
+  });
+
+  // Add subscription costs per month (only negative/expense subscriptions)
+  subscriptions.forEach((s) => {
+    if (s.amount < 0) {
+      const sDate = new Date(s.start_date);
+      for (let i = 0; i < months.length; i++) {
+        if (
+          sDate.getFullYear() === months[i].getFullYear() &&
+          sDate.getMonth() === months[i].getMonth()
+        ) {
+          subscriptionExpensePerMonth[i] += Math.abs(s.amount);
+        }
       }
     }
   });
@@ -56,6 +79,11 @@ const MonthlyIncomeExpenseBarChart: React.FC<MonthlyIncomeExpenseBarChartProps> 
         label: 'Uitgaven',
         data: expensePerMonth,
         backgroundColor: 'rgba(239,68,68,0.7)', // red
+      },
+      {
+        label: 'Abonnementen',
+        data: subscriptionExpensePerMonth,
+        backgroundColor: 'rgba(59,130,246,0.7)', // blue
       },
     ],
   };

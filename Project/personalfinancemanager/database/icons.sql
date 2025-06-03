@@ -1,4 +1,15 @@
 insert into public.icons (id, name, path, entity_type) values
-(uuid_generate_v4(), 'Shopping Cart', '/icons/shopping_cart.svg', 'category'),
 (uuid_generate_v4(), 'Bank', '/icons/bank.svg', 'account'),
-(uuid_generate_v4(), 'Credit Card', '/icons/credit_card.svg', 'payment_method');
+(uuid_generate_v4(), 'Boodschappen', '/icons/boodschappen.svg', 'category'),
+(uuid_generate_v4(), 'Nutsbedrijven', '/icons/nutsbedrijven.svg', 'category'),
+(uuid_generate_v4(), 'Vervoer', '/icons/vervoer.svg', 'category'),
+(uuid_generate_v4(), 'Wonen', '/icons/wonen.svg', 'category'),
+(uuid_generate_v4(), 'Vermakelijkheden', '/icons/vermakelijkheden.svg', 'category'),
+(uuid_generate_v4(), 'Gezondheid', '/icons/gezondheid.svg', 'category'),
+(uuid_generate_v4(), 'Onderwijs', '/icons/onderwijs.svg', 'category'),
+(uuid_generate_v4(), 'Kleding', '/icons/kleding.svg', 'category'),
+(uuid_generate_v4(), 'Abonnementen', '/icons/abonnementen.svg', 'category'),
+(uuid_generate_v4(), 'Inkomen', '/icons/inkomen.svg', 'category'),
+(uuid_generate_v4(), 'Debetkaart', '/icons/debetkaart.svg', 'payment_method'),
+(uuid_generate_v4(), 'Kredietkaart', '/icons/kredietkaart.svg', 'payment_method'),
+(uuid_generate_v4(), 'Contant', '/icons/contant.svg', 'payment_method');

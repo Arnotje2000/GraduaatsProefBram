@@ -7,6 +7,7 @@ import { getBudgetsForUser } from "@/app/budgets/action";
 import { getAccountsWithTransactions } from "@/API/WalletPage";
 import DashboardChartClient from './DashboardChartClient';
 import DashboardNavButton from '@/components/dashboard/DashboardNavButton';
+import { getSubscriptionsForUser } from '@/app/subscriptions/action';
 
 export default async function DashboardContent() {
   const supabase = await createClient();
@@ -23,6 +24,7 @@ export default async function DashboardContent() {
   const transactions = await getTransactionsForUser();
   const budgets = await getBudgetsForUser();
   const accounts = await getAccountsWithTransactions(data.user.id);
+  const subscriptions = await getSubscriptionsForUser();
 
   // Calculate total balance from all accounts
   const totalBalance = accounts.reduce((sum, account) => sum + (account.balance || 0), 0);
@@ -87,10 +89,12 @@ export default async function DashboardContent() {
                           year: 'numeric'
                         })}
                       </p>
-                      <p className={`font-semibold w-1/4 text-right ${transaction.amount > 0 ? 'text-green-600' : 'text-red-600'}`}>{transaction.amount < 0 ? '-' : ''}€{Math.abs(transaction.amount).toLocaleString('nl-NL', {
-                        minimumFractionDigits: 2,
-                        maximumFractionDigits: 2
-                      })}</p>
+                      <p className={`font-semibold w-1/4 text-right ${transaction.type_id === '562090fd-6827-4d09-acad-7246dddd1261' ? 'text-green-600' : 'text-red-600'}`}>
+                        {transaction.amount < 0 ? '-' : ''}€{Math.abs(transaction.amount).toLocaleString('nl-NL', {
+                          minimumFractionDigits: 2,
+                          maximumFractionDigits: 2
+                        })}
+                      </p>
                     </div>
                   ))}
                 </div>
@@ -120,7 +124,7 @@ export default async function DashboardContent() {
           <div className="bg-white rounded-lg shadow">
             <div className="p-4">
               <h2 className="text-lg font-semibold text-gray-900 mb-4">Inkomsten en Uitgaven per Maand</h2>
-              <DashboardChartClient transactions={transactions} />
+              <DashboardChartClient transactions={transactions} subscriptions={subscriptions} />
             </div>
           </div>
         </div>

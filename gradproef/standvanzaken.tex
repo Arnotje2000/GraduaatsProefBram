@@ -7,45 +7,46 @@
 
 % Pas na deze inleidende paragraaf komt de eerste sectiehoofding.
 
-Dit hoofdstuk bevat je literatuurstudie. De inhoud gaat verder op de inleiding, maar zal het onderwerp van de graduaatsproef *diepgaand* uitspitten. De bedoeling is dat de lezer na lezing van dit hoofdstuk helemaal op de hoogte is van de huidige stand van zaken (state-of-the-art) in het onderzoeksdomein. Iemand die niet vertrouwd is met het onderwerp, weet nu voldoende om de rest van het verhaal te kunnen volgen, zonder dat die er nog andere informatie moet over opzoeken \autocite{Pollefliet2011}.
+Dit hoofdstuk biedt een uitgebreide analyse van de huidige stand van zaken op het gebied van personal finance management systemen. We onderzoeken bestaande oplossingen, de gebruikte technologieën, en de specifieke vereisten voor de Belgische markt. Deze analyse vormt de basis voor de ontwikkeling van een nieuw, modern web-gebaseerd systeem.
 
-Je verwijst bij elke bewering die je doet, vakterm die je introduceert, enz.\ naar je bronnen. In \LaTeX{} kan dat met het commando \texttt{$\backslash${textcite\{\}}} of \texttt{$\backslash${autocite\{\}}}. Als argument van het commando geef je de ``sleutel'' van een ``record'' in een bibliografische databank in het Bib\LaTeX{}-formaat (een tekstbestand). Als je expliciet naar de auteur verwijst in de zin (narratieve referentie), gebruik je \texttt{$\backslash${}textcite\{\}}. Soms is de auteursnaam niet expliciet een onderdeel van de zin, dan gebruik je \texttt{$\backslash${}autocite\{\}} (referentie tussen haakjes). Dit gebruik je bv.~bij een citaat, of om in het bijschrift van een overgenomen afbeelding, broncode, tabel, enz. te verwijzen naar de bron. In de volgende paragraaf een voorbeeld van elk.
+\section{Personal Finance Management Systemen}
 
-\textcite{Knuth1998} schreef een van de standaardwerken over sorteer- en zoekalgoritmen. Experten zijn het erover eens dat cloud computing een interessante opportuniteit vormen, zowel voor gebruikers als voor dienstverleners op vlak van informatietechnologie~\autocite{Creeger2009}.
+Personal Finance Management Systemen (PFMS) zijn applicaties die individuen helpen hun financiën te beheren. Volgens \cite{vasyliuk2022peculiarities} is een PFMS een systeem dat gebruikers in staat stelt om constante toegang te hebben tot statistieken van hun uitgaven en een instrument biedt voor het plannen van hun financiën om hun kosten te verbeteren en te optimaliseren. Deze systemen zijn de afgelopen jaren steeds belangrijker geworden door de digitalisering van financiële diensten en de groeiende complexiteit van persoonlijke financiën \cite{Abad-Segura_González-Zamar_López-Meneses_Vázquez-Cano_2020}. De COVID-19 pandemie heeft deze trend verder versneld, waarbij gebruikers steeds vaker hun toevlucht nemen tot digitale oplossingen voor het beheren van hun financiën \cite{waliszewski2021how}. De pandemie heeft niet alleen de adoptie van PFMS versneld, maar heeft ook nieuwe uitdagingen en kansen gecreëerd voor de sector \cite{Suryono_Budi_Purwandari_2020}. Gebruikers hebben tijdens deze periode vooral behoefte gehad aan betere ondersteuning voor lopende betalingen en afrekeningen, de mogelijkheid om documenten te scannen, en toegang tot advies en continue contact met consultants \cite{waliszewski2021how}. Moderne PFMS bieden een breed scala aan functionaliteiten, waaronder het bijhouden van inkomsten en uitgaven, het beheren van terugkerende betalingen en abonnementen, en het opstellen van budgetten en financiële plannen. Daarnaast spelen visualisatie van financiële data en integratie met bankrekeningen een cruciale rol in het moderne PFMS landschap \cite{Xie_Hu_2024}.
 
-Let er ook op: het \texttt{cite}-commando voor de punt, dus binnen de zin. Je verwijst meteen naar een bron in de eerste zin die erop gebaseerd is, dus niet pas op het einde van een paragraaf.
+\section{Bestaande Oplossingen}
 
-\begin{figure}
-  \centering
-  \includegraphics[width=0.8\textwidth]{grail.jpg}
-  \caption[Voorbeeld figuur.]{\label{fig:grail}Voorbeeld van invoegen van een figuur. Zorg altijd voor een uitgebreid bijschrift dat de figuur volledig beschrijft zonder in de tekst te moeten gaan zoeken. Vergeet ook je bronvermelding niet!}
-\end{figure}
+De markt voor personal finance management tools is divers, met verschillende types oplossingen die elk hun eigen voor- en nadelen hebben \cite{McKinseyOpenBanking2023}.
 
-\begin{listing}
-  \begin{minted}{python}
-    import pandas as pd
-    import seaborn as sns
+\subsection{Desktop Applicaties}
+Traditionele desktop applicaties zoals Microsoft Money en Quicken bieden uitgebreide functionaliteit maar missen vaak moderne features zoals real-time synchronisatie en mobiele toegang.
 
-    penguins = sns.load_dataset('penguins')
-    sns.relplot(data=penguins, x="flipper_length_mm", y="bill_length_mm", hue="species")
-  \end{minted}
-  \caption[Voorbeeld codefragment]{Voorbeeld van het invoegen van een codefragment.}
-\end{listing}
+\subsection{Web-gebaseerde Applicaties}
+Moderne web-applicaties zoals Mint en YNAB (You Need A Budget) hebben de markt veranderd door hun innovatieve aanpak. Deze platforms onderscheiden zich door real-time synchronisatie met bankrekeningen, mobiele toegankelijkheid, en geavanceerde functionaliteiten zoals automatische categorisering van transacties en uitgebreide rapportage mogelijkheden.
 
-\lipsum[7-20]
+\subsection{Belgische Markt Specificaties}
+De Belgische markt stelt specifieke eisen aan PFMS oplossingen. Een succesvol systeem moet naadloos kunnen integreren met Belgische banken en hun API's, volledig voldoen aan de Europese privacywetgeving (GDPR), en rekening houden met de complexiteit van Belgische belastingregels. Daarnaast is tweetalige ondersteuning in Nederlands en Frans essentieel voor de Belgische markt.
 
-\begin{table}
-  \centering
-  \begin{tabular}{lcr}
-    \toprule
-    \textbf{Kolom 1} & \textbf{Kolom 2} & \textbf{Kolom 3} \\
-    $\alpha$         & $\beta$          & $\gamma$         \\
-    \midrule
-    A                & 10.230           & a                \\
-    B                & 45.678           & b                \\
-    C                & 99.987           & c                \\
-    \bottomrule
-  \end{tabular}
-  \caption[Voorbeeld tabel]{\label{tab:example}Voorbeeld van een tabel.}
-\end{table}
+\section{Technologische Stack}
+
+Voor de ontwikkeling van een modern PFMS zijn verschillende technologieën beschikbaar die elk hun eigen sterke punten hebben \cite{jartarghar2022react}.
+
+\subsection{Frontend Technologieën}
+Next.js heeft zich bewezen als een uitstekende keuze voor PFMS ontwikkeling \cite{nayak2021does}. Het framework combineert server-side rendering voor optimale prestaties met geïntegreerde API routes en TypeScript ondersteuning, wat resulteert in type-veilige code en een robuuste ontwikkelomgeving.
+
+\subsection{Backend en Database}
+Supabase heeft zich ontwikkeld tot een krachtige Backend-as-a-Service (BaaS) oplossing die perfect aansluit bij de behoeften van moderne PFMS \cite{zaina2022preventing}. Het platform biedt real-time database functionaliteit, geavanceerde authenticatie en autorisatie mogelijkheden, en automatische API generatie, allemaal met een focus op schaalbaarheid en betrouwbaarheid.
+
+\section{Beveiliging en Privacy}
+
+Gegeven de gevoelige aard van financiële data, zijn beveiliging en privacy cruciaal voor elk PFMS \cite{patel2023analyzing}. Moderne systemen moeten end-to-end encryptie implementeren voor gevoelige data, robuuste authenticatie en autorisatie mechanismen bieden, en volledig voldoen aan GDPR en andere relevante wetgeving. Regelmatige security audits zijn essentieel om de integriteit van het systeem te waarborgen.
+
+\section{Toekomstige Trends}
+
+De evolutie van PFMS wordt gekenmerkt door verschillende innovatieve trends \cite{obeng2024transformative}. Kunstmatige intelligentie speelt een steeds belangrijkere rol in het automatisch categoriseren van transacties en het maken van financiële voorspellingen \cite{caspi2023generative}. Blockchain technologie biedt nieuwe mogelijkheden voor veilige transacties, terwijl Open Banking API's de bankintegratie naar een hoger niveau tillen \cite{solomon2024optimizing}. Daarnaast zien we een groeiende trend naar personalisatie en machine learning, wat leidt tot meer gepersonaliseerde financiële inzichten voor gebruikers \cite{Xie_Hu_2024}.
+
+Deze analyse van de stand van zaken vormt de basis voor de ontwikkeling van een nieuw PFMS dat inspeelt op de specifieke behoeften van de Belgische markt, gebruik maakt van moderne technologieën, en voldoet aan de hoogste standaarden op het gebied van beveiliging en gebruiksvriendelijkheid \cite{Xie_Hu_2024}.
+
+
+
+
 

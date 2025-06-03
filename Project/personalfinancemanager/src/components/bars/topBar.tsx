@@ -5,7 +5,7 @@ import Today from '@/components/dates/today';
 
 interface TopBarProps {
   firstName?: string; 
-  currentPage: 'dashboard' | 'transactions' | 'wallet' | 'budgets'; 
+  currentPage: 'dashboard' | 'transactions' | 'wallet' | 'budgets' | 'subscriptions'; 
 }
 
 const getGreeting = () => {
