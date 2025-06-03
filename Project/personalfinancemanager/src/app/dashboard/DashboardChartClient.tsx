@@ -34,81 +34,62 @@ interface Subscription {
 }
 
 export default function DashboardChartClient({ transactions, subscriptions }: { transactions: Transaction[]; subscriptions: Subscription[] }) {
-  // Get the last 6 months
-  const months = Array.from({ length: 6 }, (_, i) => {
-    const date = new Date();
-    date.setMonth(date.getMonth() - i);
-    return date.toLocaleString('nl-NL', { month: 'long' });
-  }).reverse();
+  // Bepaal huidige maand
+  const now = new Date();
+  const currentMonth = now.getMonth();
+  const currentYear = now.getFullYear();
 
-  // Process transactions
-  const monthlyData = months.map(month => {
-    const monthDate = new Date();
-    monthDate.setMonth(months.indexOf(month));
-    
-    const monthTransactions = transactions.filter(t => {
-      const transDate = new Date(t.date);
-      return transDate.getMonth() === monthDate.getMonth() && 
-             transDate.getFullYear() === monthDate.getFullYear();
-    });
-
-    const income = monthTransactions
-      .filter(t => t.type?.name === 'Inkomen')
-      .reduce((sum, t) => sum + Math.abs(t.amount), 0);
-
-    const expenses = monthTransactions
-      .filter(t => t.type?.name === 'Uitgave')
-      .reduce((sum, t) => sum + Math.abs(t.amount), 0);
-
-    return { income, expenses };
+  // Filter transacties van de huidige maand
+  const monthTransactions = transactions.filter(t => {
+    const d = new Date(t.date);
+    return d.getMonth() === currentMonth && d.getFullYear() === currentYear;
   });
 
-  // Process subscriptions
-  const monthlySubscriptions = months.map(month => {
-    const monthDate = new Date();
-    monthDate.setMonth(months.indexOf(month));
-    
-    return subscriptions
-      .filter(sub => {
-        const startDate = new Date(sub.start_date);
-        return startDate <= monthDate;
-      })
-      .reduce((sum, sub) => {
-        if (sub.frequency === 'monthly') {
-          return sum + sub.amount;
-        } else if (sub.frequency === 'yearly') {
-          return sum + (sub.amount / 12);
-        } else if (sub.frequency === 'weekly') {
-          return sum + (sub.amount * 4); // Approximate monthly
-        } else if (sub.frequency === 'daily') {
-          return sum + (sub.amount * 30); // Approximate monthly
-        }
-        return sum;
-      }, 0);
-  });
+  // Som inkomsten en uitgaven
+  const income = monthTransactions
+    .filter(t => t.type?.name === 'Inkomen')
+    .reduce((sum, t) => sum + Math.abs(t.amount), 0);
+  const expenses = monthTransactions
+    .filter(t => t.type?.name === 'Uitgave')
+    .reduce((sum, t) => sum + Math.abs(t.amount), 0);
+
+  // Som abonnementen van deze maand
+  const monthStart = new Date(currentYear, currentMonth, 1);
+  const monthEnd = new Date(currentYear, currentMonth + 1, 0);
+  const monthlySubscriptions = subscriptions
+    .filter(sub => {
+      const startDate = new Date(sub.start_date);
+      return startDate <= monthEnd;
+    })
+    .reduce((sum, sub) => {
+      if (sub.frequency === 'monthly') {
+        return sum + sub.amount;
+      } else if (sub.frequency === 'yearly') {
+        return sum + (sub.amount / 12);
+      } else if (sub.frequency === 'weekly') {
+        return sum + (sub.amount * 4);
+      } else if (sub.frequency === 'daily') {
+        return sum + (sub.amount * 30);
+      }
+      return sum;
+    }, 0);
 
   const data = {
-    labels: months,
+    labels: ['Inkomsten', 'Uitgaven', 'Abonnementen'],
     datasets: [
       {
-        label: 'Inkomsten',
-        data: monthlyData.map(d => d.income),
-        backgroundColor: 'rgba(34, 197, 94, 0.5)',
-        borderColor: 'rgb(34, 197, 94)',
-        borderWidth: 1,
-      },
-      {
-        label: 'Uitgaven',
-        data: monthlyData.map(d => d.expenses),
-        backgroundColor: 'rgba(239, 68, 68, 0.5)',
-        borderColor: 'rgb(239, 68, 68)',
-        borderWidth: 1,
-      },
-      {
-        label: 'Abonnementen',
-        data: monthlySubscriptions,
-        backgroundColor: 'rgba(59, 130, 246, 0.5)',
-        borderColor: 'rgb(59, 130, 246)',
+        label: 'Bedrag',
+        data: [income, expenses, monthlySubscriptions],
+        backgroundColor: [
+          'rgba(34, 197, 94, 0.7)', // bright green
+          'rgba(239, 68, 68, 0.7)', // vivid red
+          'rgba(59, 130, 246, 0.7)' // strong blue
+        ],
+        borderColor: [
+          '#22c55e',
+          '#ef4444',
+          '#3b82f6'
+        ],
         borderWidth: 1,
       },
     ],
@@ -117,16 +98,11 @@ export default function DashboardChartClient({ transactions, subscriptions }: { 
   const options: ChartOptions<'bar'> = {
     responsive: true,
     plugins: {
-      legend: {
-        position: 'top' as const,
-      },
-      title: {
-        display: false,
-      },
+      legend: { display: false },
+      title: { display: false },
     },
     scales: {
       y: {
-        type: 'linear' as const,
         beginAtZero: true,
         ticks: {
           callback: function(value) {
@@ -140,5 +116,5 @@ export default function DashboardChartClient({ transactions, subscriptions }: { 
     }
   };
 
-  return <Bar data={data} options={options} height={250} />;
+  return <div className="h-full w-full px-4"><Bar data={data} options={options} height={250} width={750} /></div>;
 } 

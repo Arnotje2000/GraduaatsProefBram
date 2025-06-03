@@ -439,6 +439,7 @@ export default function WalletContent({ accounts }: WalletContentProps) {
   });
   const [sortedAccounts, setSortedAccounts] = useState(accounts);
   const [localAccounts, setLocalAccounts] = useState(accounts);
+  const [hasHydrated, setHasHydrated] = useState(false);
 
   const sensors = useSensors(
     useSensor(PointerSensor),
@@ -519,6 +520,14 @@ export default function WalletContent({ accounts }: WalletContentProps) {
       loadPaymentMethods();
     }
   }, [isEditDialogOpen]);
+
+  useEffect(() => {
+    setHasHydrated(true);
+  }, []);
+
+  if (!hasHydrated) {
+    return null;
+  }
 
   const handleEdit = (account: ExtendedAccount) => {
     setEditingAccount(account);
@@ -670,16 +679,14 @@ export default function WalletContent({ accounts }: WalletContentProps) {
         </div>
 
         <Card variant="totalBalance" hover="none" className="mb-6">
-          <CardContent className="py-3">
-            <div className="flex flex-col items-center justify-center">
-              <span className="text-gray-600 text-sm">Totaal saldo</span>
-              <div className="text-3xl font-bold text-gray-900 mt-2">
-                {formatCurrency(
-                  accounts.reduce((total, account) => total + account.balance, 0),
-                  accounts[0]?.currency?.code || 'EUR'
-                )}
-              </div>
-            </div>
+          <CardContent className="p-6 flex items-center justify-between">
+            <h2 className="text-lg font-semibold text-gray-900">Totaal saldo</h2>
+            <p className="text-2xl font-bold text-green-600">
+              {formatCurrency(
+                accounts.reduce((total, account) => total + account.balance, 0),
+                accounts[0]?.currency?.code || 'EUR'
+              )}
+            </p>
           </CardContent>
         </Card>
       </div>

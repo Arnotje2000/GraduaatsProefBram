@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { Subscription } from './action';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { format } from 'date-fns';
 import { nl } from 'date-fns/locale';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
@@ -40,6 +40,15 @@ export default function SubscriptionList({ subscriptions: initialSubscriptions }
   const indexOfFirstSubscription = indexOfLastSubscription - SUBSCRIPTIONS_PER_PAGE;
   const currentSubscriptions = subscriptions.slice(indexOfFirstSubscription, indexOfLastSubscription);
   const totalPages = Math.ceil(subscriptions.length / SUBSCRIPTIONS_PER_PAGE);
+
+  // Totale maandelijkse kost berekenen
+  const totalMonthlyCost = subscriptions.reduce((sum, sub) => {
+    if (sub.frequency === 'monthly') return sum + sub.amount;
+    if (sub.frequency === 'yearly') return sum + (sub.amount / 12);
+    if (sub.frequency === 'weekly') return sum + (sub.amount * 4.345);
+    if (sub.frequency === 'daily') return sum + (sub.amount * 30);
+    return sum;
+  }, 0);
 
   const handleCreateSubscription = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -120,7 +129,7 @@ export default function SubscriptionList({ subscriptions: initialSubscriptions }
   };
 
   return (
-    <div className="p-6">
+    <div className="p-6">      
       <div className="flex justify-between items-center mb-6">
         <h1 className="text-2xl font-bold text-gray-900">Abonnementen</h1>
         <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
@@ -202,7 +211,13 @@ export default function SubscriptionList({ subscriptions: initialSubscriptions }
           </DialogContent>
         </Dialog>
       </div>
-
+      {/* Totale maandelijkse kost card */}
+      <Card variant="totalBalance" hover="none" className="mb-6">
+          <CardContent className="p-6 flex items-center justify-between">
+          <h2 className="text-lg font-semibold text-gray-900">Totale maandelijkse kost</h2>
+          <p className="text-2xl font-bold text-red-600">€{totalMonthlyCost.toLocaleString('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
+        </CardContent>
+      </Card>
       <div className="grid grid-cols-2 gap-4 max-h-[calc(100vh-12rem)] overflow-y-auto">
         {currentSubscriptions.map((subscription) => (
           <Card key={subscription.id} className="p-4">
