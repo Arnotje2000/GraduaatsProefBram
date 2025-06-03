@@ -140,7 +140,8 @@ create table if not exists public.budgets (
     id uuid default uuid_generate_v4() primary key,
     user_id uuid references public.users on delete cascade,
     category_id uuid references public.categories on delete set null,
-    amount decimal(15,2) not null,
+    total_amount decimal(15,2) not null,
+    remaining_amount decimal(15,2) not null,
     period text not null check (period in ('monthly', 'yearly')),
     start_date timestamp with time zone not null,
     end_date timestamp with time zone not null,
@@ -148,6 +149,12 @@ create table if not exists public.budgets (
     created_at timestamp with time zone default timezone('utc'::text, now()) not null,
     updated_at timestamp with time zone default timezone('utc'::text, now()) not null
 );
+
+-- Migratie voor bestaande data
+alter table public.budgets rename column amount to remaining_amount;
+alter table public.budgets add column total_amount decimal(15,2);
+update public.budgets set total_amount = remaining_amount where total_amount is null;
+alter table public.budgets alter column total_amount set not null;
 
 -- Create indexes if they don't exist
 do $$ 

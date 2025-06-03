@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import { Budget, Category } from '@/types/database.types'
 import { createBudget, updateBudget, deleteBudget, getCategories, getBudgetsProgressData } from './action'
+import { getTransactionsForUser } from '@/app/transactions/action'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -61,29 +62,30 @@ export default function BudgetList({ budgets: initialBudgets }: BudgetListProps)
     }))
   }
 
-  useEffect(() => {
-    const loadData = async () => {
-      try {
-        // Load categories
-        const categoriesData = await getCategories()
-        setCategories(categoriesData)
+  // Haal data op (categorieën, budgetten, progress)
+  const loadData = async () => {
+    try {
+      // Load categories
+      const categoriesData = await getCategories();
+      setCategories(categoriesData);
 
-        // Load all budget progress in one request
-        const progressData = await getBudgetsProgressData(initialBudgets.map(b => b.id))
-        if (progressData) {
-          setBudgetProgress(progressData)
-        }
-
-        // Update UI state with expired status
-        const processedBudgets = getFilteredBudgets(initialBudgets)
-        setBudgets(processedBudgets)
-      } catch (error) {
-        // Handle error silently
+      // Load all budget progress in one request
+      const progressData = await getBudgetsProgressData(initialBudgets.map(b => b.id));
+      if (progressData) {
+        setBudgetProgress(progressData);
       }
-    }
 
-    loadData()
-  }, [initialBudgets])
+      // Update UI state with expired status
+      const processedBudgets = getFilteredBudgets(initialBudgets);
+      setBudgets(processedBudgets);
+    } catch (error) {
+      // Handle error silently
+    }
+  };
+
+  useEffect(() => {
+    loadData();
+  }, [initialBudgets]);
 
   const getRemainingDays = (endDate: string) => {
     const days = differenceInDays(new Date(endDate), new Date())
@@ -128,8 +130,25 @@ export default function BudgetList({ budgets: initialBudgets }: BudgetListProps)
         const updatedBudget = await updateBudget(editingBudget.id, budgetData)
         setBudgets(budgets.map(b => b.id === updatedBudget.id ? updatedBudget : b))
       } else {
+        // 1. Maak het budget aan
         const newBudget = await createBudget(budgetData)
-        setBudgets([newBudget, ...budgets])
+        // 2. Haal alle transacties op
+        const allTransactions = await getTransactionsForUser()
+        // 3. Filter op categorie, periode en type 'Uitgave'
+        const uitgaven = allTransactions.filter((t: any) =>
+          t.category?.id === newBudget.category_id &&
+          t.type?.name === 'Uitgave' &&
+          new Date(t.date) >= new Date(newBudget.start_date) &&
+          new Date(t.date) <= new Date(newBudget.end_date)
+        )
+        // 4. Tel het totaalbedrag van de uitgaven
+        const totaalUitgaven = uitgaven.reduce((sum: number, t: any) => sum + Math.abs(t.amount), 0)
+        // 5. Trek het bedrag af van het budget indien er uitgaven zijn
+        if (totaalUitgaven > 0) {
+          await updateBudget(newBudget.id, { amount: newBudget.amount - totaalUitgaven })
+        }
+        // 6. Herlaad data zodat alles up-to-date is
+        await loadData()
       }
       setIsOpen(false)
       setEditingBudget(null)
@@ -331,6 +350,8 @@ export default function BudgetList({ budgets: initialBudgets }: BudgetListProps)
         {paginatedBudgets.map((budget) => {
           const remainingDays = getRemainingDays(budget.end_date)
           const isExpired = new Date(budget.end_date) < new Date()
+          const besteed = (budget.total_amount ?? budget.amount) - (budget.remaining_amount ?? budget.amount);
+          const progress = Math.min(100, Math.max(0, (besteed / (budget.total_amount ?? budget.amount)) * 100));
           
           return (
             <Card key={budget.id} className="bg-white shadow-md hover:shadow-lg transition-shadow">
@@ -370,24 +391,25 @@ export default function BudgetList({ budgets: initialBudgets }: BudgetListProps)
                 <div className="space-y-4">
                   <div>
                     <div className="flex justify-between text-sm mb-2">
-                      <span className="text-gray-900 font-medium">Budget: €{budget.amount.toFixed(2)}</span>
+                      <span className="text-gray-900 font-medium">Budget: €{(budget.total_amount ?? budget.amount).toFixed(2)}</span>
                       <span className={`text-sm font-medium ${isExpired ? 'text-red-600' : budget.is_active ? 'text-green-600' : 'text-red-600'}`}>
                         {isExpired ? 'Verlopen' : budget.is_active ? 'Actief' : 'Inactief'}
                       </span>
                     </div>
+                    <div className="flex justify-between text-sm mb-2">
+                      <span className="text-gray-900">Resterend: €{(budget.remaining_amount ?? budget.amount).toFixed(2)}</span>
+                      <span className="text-gray-600">Besteed: €{((budget.total_amount ?? budget.amount) - (budget.remaining_amount ?? budget.amount)).toFixed(2)}</span>
+                    </div>
                     <Progress 
-                      value={budgetProgress[budget.id]?.progress || 0} 
+                      value={progress} 
                       className={`h-2 bg-gray-200 ${
-                        budgetProgress[budget.id]?.progress > 100 
-                          ? '[&>div]:bg-red-500' 
-                          : budgetProgress[budget.id]?.progress > 80 
-                            ? '[&>div]:bg-yellow-500' 
+                        progress >= 66
+                          ? '[&>div]:bg-red-500'
+                          : progress >= 33
+                            ? '[&>div]:bg-yellow-500'
                             : '[&>div]:bg-green-500'
                       }`}
                     />
-                    <div className="text-sm text-gray-600 mt-2">
-                      Besteed: €{Math.abs(budgetProgress[budget.id]?.totalSpent || 0).toFixed(2)}
-                    </div>
                   </div>
                   <div className="text-sm text-gray-600 space-y-1">
                     <p>Start: {format(new Date(budget.start_date), 'dd MMMM yyyy', { locale: nl })}</p>

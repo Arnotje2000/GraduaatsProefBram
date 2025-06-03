@@ -445,7 +445,11 @@ export type TransactionWithJoins = Transaction & {
   };
 }
 
-export type Budget = Tables<'budgets'>
+export type Budget = Tables<'budgets'> & {
+  total_amount?: number;
+  remaining_amount?: number;
+};
+
 export type Currency = Tables<'currencies'>
 export type Type = Tables<'types'>
 export type Icon = Tables<'icons'>

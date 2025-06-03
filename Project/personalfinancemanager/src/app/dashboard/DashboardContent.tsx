@@ -32,8 +32,8 @@ export default async function DashboardContent() {
   // Calculate total balance from all accounts
   const totalBalance = accounts.reduce((sum, account) => sum + (account.balance || 0), 0);
 
-  // Calculate total budget amount
-  const totalBudgetAmount = budgets.reduce((sum, budget) => sum + (budget.amount || 0), 0);
+  // Tel het aantal actieve budgetten
+  const activeBudgetsCount = budgets.filter(b => b.is_active).length;
 
   // Filter transacties van de huidige maand
   const now = new Date();
@@ -72,13 +72,10 @@ export default async function DashboardContent() {
             <Card className="mb-0">
               <CardContent className="p-6 flex flex-col justify-between h-full">
                 <div className="flex justify-between items-center mb-2">
-                  <h2 className="text-lg font-semibold text-gray-900">Totaal Budget</h2>
+                  <h2 className="text-lg font-semibold text-gray-900">Aantal Actieve Budgetten</h2>
                   <DashboardNavButton href="/budgets" title="Ga naar budgetten" />
                 </div>
-                <p className="text-2xl font-bold text-blue-600">€{totalBudgetAmount.toLocaleString('nl-NL', {
-                  minimumFractionDigits: 2,
-                  maximumFractionDigits: 2
-                })}</p>
+                <p className="text-2xl font-bold text-blue-600">{activeBudgetsCount}</p>
               </CardContent>
             </Card>
             <Card className="mb-0">
@@ -105,7 +102,7 @@ export default async function DashboardContent() {
               <Card className="flex-1 flex flex-col min-h-0 hover:shadow-lg transition-shadow">
                 <CardContent className="p-4 pb-0 flex-1 flex flex-col min-h-0">
                   <div className="flex justify-between items-center">
-                    <h2 className="text-lg font-semibold text-gray-900 mb-4">Transacties in {monthName}</h2>
+                    <h2 className="text-lg font-semibold text-gray-900 mb-4">Laatste transacties in {monthName}</h2>
                   </div>
                   <div className="pt-0 overflow-y-auto flex-1 min-h-0">
                     <div className="space-y-2">

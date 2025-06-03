@@ -61,6 +61,8 @@ export async function createBudget(budget: any) {
     .from('budgets')
     .insert({
       ...budget,
+      total_amount: budget.amount,
+      remaining_amount: budget.amount,
       user_id: userData.user.id
     })
     .select()
