@@ -7,44 +7,59 @@
 
 % Pas na deze inleidende paragraaf komt de eerste sectiehoofding.
 
-Dit hoofdstuk biedt een uitgebreide analyse van de huidige stand van zaken op het gebied van personal finance management systemen. We onderzoeken bestaande oplossingen, de gebruikte technologieën, en de specifieke vereisten voor de Belgische markt. Deze analyse vormt de basis voor de ontwikkeling van een nieuw, modern web-gebaseerd systeem.
+Dit hoofdstuk biedt een uitgebreide analyse van de huidige stand van zaken op het gebied van personal finance managementsystemen. We onderzoeken bestaande oplossingen, de gebruikte technologieën en de specifieke vereisten voor de Belgische markt. Deze analyse vormt de basis voor de ontwikkeling van een nieuw, modern webgebaseerd systeem.
 
-\section{Personal Finance Management Systemen}
+\section{Overzicht}
 
-Personal Finance Management Systemen (PFMS) zijn applicaties die individuen helpen hun financiën te beheren. Volgens \cite{vasyliuk2022peculiarities} is een PFMS een systeem dat gebruikers in staat stelt om constante toegang te hebben tot statistieken van hun uitgaven en een instrument biedt voor het plannen van hun financiën om hun kosten te verbeteren en te optimaliseren. Deze systemen zijn de afgelopen jaren steeds belangrijker geworden door de digitalisering van financiële diensten en de groeiende complexiteit van persoonlijke financiën \cite{Abad-Segura_González-Zamar_López-Meneses_Vázquez-Cano_2020}. De COVID-19 pandemie heeft deze trend verder versneld, waarbij gebruikers steeds vaker hun toevlucht nemen tot digitale oplossingen voor het beheren van hun financiën \cite{waliszewski2021how}. De pandemie heeft niet alleen de adoptie van PFMS versneld, maar heeft ook nieuwe uitdagingen en kansen gecreëerd voor de sector \cite{Suryono_Budi_Purwandari_2020}. Gebruikers hebben tijdens deze periode vooral behoefte gehad aan betere ondersteuning voor lopende betalingen en afrekeningen, de mogelijkheid om documenten te scannen, en toegang tot advies en continue contact met consultants \cite{waliszewski2021how}. Moderne PFMS bieden een breed scala aan functionaliteiten, waaronder het bijhouden van inkomsten en uitgaven, het beheren van terugkerende betalingen en abonnementen, en het opstellen van budgetten en financiële plannen. Daarnaast spelen visualisatie van financiële data en integratie met bankrekeningen een cruciale rol in het moderne PFMS landschap \cite{Xie_Hu_2024}.
+Personal Finance Management Systemen (PFMS) zijn applicaties die individuen helpen hun financiën te beheren. Volgens \cite{vasyliuk2022peculiarities} is een PFMS een systeem dat gebruikers in staat stelt om constante toegang te hebben tot statistieken van hun uitgaven en een instrument biedt voor het plannen van hun financiën. Deze systemen zijn de afgelopen jaren steeds belangrijker geworden door de digitalisering van financiële diensten en de groeiende complexiteit van persoonlijke financiën \cite{Abad-Segura_González-Zamar_López-Meneses_Vázquez-Cano_2020}. 
 
-\section{Bestaande Oplossingen}
+De COVID-19-pandemie heeft deze trend verder versneld, waarbij gebruikers steeds vaker hun toevlucht nemen tot digitale oplossingen voor het beheren van hun financiën \cite{waliszewski2021how}. De pandemie heeft niet alleen de adoptie van PFMS versneld, maar heeft ook nieuwe uitdagingen en kansen gecreëerd voor de sector \cite{Suryono_Budi_Purwandari_2020}. Gebruikers hebben tijdens deze periode vooral behoefte gehad aan betere ondersteuning voor lopende betalingen en afrekeningen, de mogelijkheid om documenten te scannen, en toegang tot advies en continu contact met consultants \cite{waliszewski2021how}. 
+
+Moderne PFMS bieden een breed scala aan functionaliteiten, waaronder het bijhouden van inkomsten en uitgaven, het beheren van terugkerende betalingen en abonnementen, en het opstellen van budgetten en financiële plannen. Daarnaast spelen visualisatie van financiële data en integratie met bankrekeningen een cruciale rol in het moderne PFMS-landschap \cite{Xie_Hu_2024}.
+
+\section{Bestaande Systemen}
 
 De markt voor personal finance management tools is divers, met verschillende types oplossingen die elk hun eigen voor- en nadelen hebben \cite{McKinseyOpenBanking2023}.
 
-\subsection{Desktop Applicaties}
-Traditionele desktop applicaties zoals Microsoft Money en Quicken bieden uitgebreide functionaliteit maar missen vaak moderne features zoals real-time synchronisatie en mobiele toegang.
+\subsection{Traditionele Systemen}
 
-\subsection{Web-gebaseerde Applicaties}
-Moderne web-applicaties zoals Mint en YNAB (You Need A Budget) hebben de markt veranderd door hun innovatieve aanpak. Deze platforms onderscheiden zich door real-time synchronisatie met bankrekeningen, mobiele toegankelijkheid, en geavanceerde functionaliteiten zoals automatische categorisering van transacties en uitgebreide rapportage mogelijkheden.
+Traditionele desktopapplicaties zoals Microsoft Money en Quicken bieden uitgebreide functionaliteit, maar missen vaak moderne features zoals real-time synchronisatie en mobiele toegang.
 
-\subsection{Belgische Markt Specificaties}
-De Belgische markt stelt specifieke eisen aan PFMS oplossingen. Een succesvol systeem moet naadloos kunnen integreren met Belgische banken en hun API's, volledig voldoen aan de Europese privacywetgeving (GDPR), en rekening houden met de complexiteit van Belgische belastingregels. Daarnaast is tweetalige ondersteuning in Nederlands en Frans essentieel voor de Belgische markt.
+\subsection{Moderne Systemen}
 
-\section{Technologische Stack}
+Moderne webapplicaties zoals Mint en YNAB (You Need A Budget) hebben de markt veranderd door hun innovatieve aanpak. Deze platforms onderscheiden zich door real-time synchronisatie met bankrekeningen, mobiele toegankelijkheid en geavanceerde functionaliteiten zoals automatische categorisering van transacties en uitgebreide rapportagemogelijkheden.
+
+\subsection{Lokale Vereisten}
+
+De Belgische markt stelt specifieke eisen aan PFMS-oplossingen. Een succesvol systeem moet naadloos kunnen integreren met Belgische banken en hun API's, volledig voldoen aan de Europese privacywetgeving (GDPR), en rekening houden met de complexiteit van Belgische belastingregels. 
+
+Daarnaast is tweetalige ondersteuning in het Nederlands en Frans essentieel voor de Belgische markt.
+
+\section{Technologie}
 
 Voor de ontwikkeling van een modern PFMS zijn verschillende technologieën beschikbaar die elk hun eigen sterke punten hebben \cite{jartarghar2022react}.
 
-\subsection{Frontend Technologieën}
-Next.js heeft zich bewezen als een uitstekende keuze voor PFMS ontwikkeling \cite{nayak2021does}. Het framework combineert server-side rendering voor optimale prestaties met geïntegreerde API routes en TypeScript ondersteuning, wat resulteert in type-veilige code en een robuuste ontwikkelomgeving.
+\subsection{Frontend}
 
-\subsection{Backend en Database}
-Supabase heeft zich ontwikkeld tot een krachtige Backend-as-a-Service (BaaS) oplossing die perfect aansluit bij de behoeften van moderne PFMS \cite{zaina2022preventing}. Het platform biedt real-time database functionaliteit, geavanceerde authenticatie en autorisatie mogelijkheden, en automatische API generatie, allemaal met een focus op schaalbaarheid en betrouwbaarheid.
+Next.js heeft zich bewezen als een uitstekende keuze voor PFMS-ontwikkeling \cite{nayak2021does}. Het framework combineert server-side rendering voor optimale prestaties met geïntegreerde API-routes en TypeScript-ondersteuning, wat resulteert in type-veilige code en een robuuste ontwikkelomgeving.
 
-\section{Beveiliging en Privacy}
+\subsection{Backend}
 
-Gegeven de gevoelige aard van financiële data, zijn beveiliging en privacy cruciaal voor elk PFMS \cite{patel2023analyzing}. Moderne systemen moeten end-to-end encryptie implementeren voor gevoelige data, robuuste authenticatie en autorisatie mechanismen bieden, en volledig voldoen aan GDPR en andere relevante wetgeving. Regelmatige security audits zijn essentieel om de integriteit van het systeem te waarborgen.
+Supabase heeft zich ontwikkeld tot een krachtige Backend-as-a-Service (BaaS)-oplossing die perfect aansluit bij de behoeften van moderne PFMS \cite{zaina2022preventing}. Het platform biedt real-time databasefunctionaliteit, geavanceerde authenticatie- en autorisatiemogelijkheden, en automatische API-generatie, allemaal met een focus op schaalbaarheid en betrouwbaarheid.
 
-\section{Toekomstige Trends}
+\section{Veiligheid}
 
-De evolutie van PFMS wordt gekenmerkt door verschillende innovatieve trends \cite{obeng2024transformative}. Kunstmatige intelligentie speelt een steeds belangrijkere rol in het automatisch categoriseren van transacties en het maken van financiële voorspellingen \cite{caspi2023generative}. Blockchain technologie biedt nieuwe mogelijkheden voor veilige transacties, terwijl Open Banking API's de bankintegratie naar een hoger niveau tillen \cite{solomon2024optimizing}. Daarnaast zien we een groeiende trend naar personalisatie en machine learning, wat leidt tot meer gepersonaliseerde financiële inzichten voor gebruikers \cite{Xie_Hu_2024}.
+Gegeven de gevoelige aard van financiële data zijn beveiliging en privacy cruciaal voor elk PFMS \cite{patel2023analyzing}. Moderne systemen moeten end-to-end-encryptie implementeren voor gevoelige data, robuuste authenticatie- en autorisatiemechanismen bieden, en volledig voldoen aan GDPR en andere relevante wetgeving. 
 
-Deze analyse van de stand van zaken vormt de basis voor de ontwikkeling van een nieuw PFMS dat inspeelt op de specifieke behoeften van de Belgische markt, gebruik maakt van moderne technologieën, en voldoet aan de hoogste standaarden op het gebied van beveiliging en gebruiksvriendelijkheid \cite{Xie_Hu_2024}.
+Regelmatige security audits zijn essentieel om de integriteit van het systeem te waarborgen.
+
+\section{Toekomst}
+
+De evolutie van PFMS wordt gekenmerkt door verschillende innovatieve trends \cite{obeng2024transformative}. Kunstmatige intelligentie speelt een steeds belangrijkere rol in het automatisch categoriseren van transacties en het maken van financiële voorspellingen \cite{caspi2023generative}. 
+
+Blockchain-technologie biedt nieuwe mogelijkheden voor veilige transacties, terwijl Open Banking API's de bankintegratie naar een hoger niveau tillen \cite{solomon2024optimizing}. Daarnaast zien we een groeiende trend naar personalisatie en machine learning, wat leidt tot meer gepersonaliseerde financiële inzichten voor gebruikers \cite{Xie_Hu_2024}.
+
+Deze analyse van de stand van zaken vormt de basis voor de ontwikkeling van een nieuw PFMS dat inspeelt op de specifieke behoeften van de Belgische markt, gebruikmaakt van moderne technologieën, en voldoet aan de hoogste standaarden op het gebied van beveiliging en gebruiksvriendelijkheid \cite{Xie_Hu_2024}.
 
 
 

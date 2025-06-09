@@ -9,78 +9,120 @@
 % Info over de opleiding
 \course{Graduaatsproef}
 \studyprogramme{Graduaat in het Programmeren}
-\academicyear{2022-2023}
+\academicyear{2024-2025}
 \institution{Hogeschool Gent, Valentin Vaerwyckweg 1, 9000 Gent}
 
 % Info over de bachelorproef
-\title{Titel van je graduaatsproef}
-\subtitle{Ondertitel (eventueel)}
-\author{Voornaam Naam}
-\email{voornaam.familienaam@student.hogent.be}
-\supervisor{Voornaam Naam}
-\cosupervisor{Voornaam Naam (Bedrijf)}
+\title{Personal Finance Management Systeem}
+\author{Bram Arno}
+\email{bram.arno@student.hogent.be}
+\supervisor{Luc Vervoort}
+\cosupervisor{}
 
 % Indien ingevuld, wordt deze informatie toegevoegd aan het einde van de
 % abstract. Zet in commentaar als je dit niet wilt.
 \specialisation{Programmeren}
-\keywords{Lambda-calculus, Scheme}
-\projectrepo{https://github.com/user/repo}
+\keywords{Personal Finance, Web Development, Next.js, Supabase}
+\projectrepo{https://dev.azure.com/arnobram/GraduaatsProefBram}
 
 \begin{document}
 
 \maketitle
 
 \begin{abstract}
-It's only a model.
-You don't vote for kings. Who's that then? We found them. Ni! Ni! Ni! Ni!
-The nose? On second thoughts, let's not go there. It is a silly place. Bloody Peasant! And the hat. She's a witch! Where'd you get the coconuts?
+Dit project ontwikkelt een modern Personal Finance Management Systeem (PFMS) specifiek gericht op de Belgische markt. Het systeem helpt gebruikers hun financiën te beheren door middel van een intuïtieve interface, real-time transactie tracking, budgetbeheer en abonnementenoverzicht. De applicatie is gebouwd met Next.js en Supabase, en biedt een veilige en gebruiksvriendelijke oplossing voor persoonlijk financieel beheer.
 \end{abstract}
 
-\begin{multicols}{2} % This is how many columns your poster will be broken into, a portrait poster is generally split into 2 columns
+\vspace{1.5cm}
 
-\section{Introductie}
+\begin{multicols}{2}
 
-Be quiet! Found them? In Mercia?! The coconut's tropical! But you are dressed as one… Well, what do you want? Knights of Ni, we are but simple travelers who seek the enchanter who lives beyond these woods.
+\section{Probleemstelling}
 
-Well, what do you want? It's only a model. Camelot! We found them. We shall say `Ni' again to you, if you do not appease us.
+In het huidige digitale tijdperk worden consumenten geconfronteerd met een groeiend aantal abonnementen en terugkerende betalingen. Dit maakt het steeds moeilijker om een goed overzicht te behouden over persoonlijke uitgaven. Daarnaast zijn bestaande oplossingen vaak niet specifiek afgestemd op de Belgische markt, wat leidt tot een gebrek aan relevante functionaliteiten zoals meertalige ondersteuning en integratie met Belgische banken.
 
-The nose? Shut up! Burn her! I am your king. You don't vote for kings.
+\vspace{1cm}
 
-You can't expect to wield supreme power just `cause some watery tart threw a sword at you! Well, we did do the nose. I don't want to talk to you no more, you empty-headed animal food trough water! I fart in your general direction! Your mother was a hamster and your father smelt of elderberries! Now leave before I am forced to taunt you a second time!
+\section{Oplossing}
 
-Why do you think that she is a witch? We want a shrubbery!! I don't want to talk to you no more, you empty-headed animal food trough water! I fart in your general direction! Your mother was a hamster and your father smelt of elderberries! Now leave before I am forced to taunt you a second time!
+Het ontwikkelde systeem biedt een complete oplossing met de volgende kernfunctionaliteiten:
 
-\section{Experimenten}
+\begin{itemize}
+    \item Real-time transactie tracking en categorisering
+    \item Intuïtief budgetbeheer met visuele voortgangsindicatoren
+    \item Geavanceerd abonnementenbeheer
+    \item Responsief dashboard met financiële inzichten
+    \item Veilige authenticatie via Supabase Auth
+    \item Meertalige ondersteuning (Nederlands/Frans)
+\end{itemize}
 
-A newt? Camelot! Why? No, no, no! Yes, yes. A bit. But she's got a wart.
-
-Shut up! I dunno. Must be a king. Who's that then? Look, my liege! On second thoughts, let's not go there. It is a silly place.
-
-Shut up! Will you shut up?! No, no, no! Yes, yes. A bit. But she's got a wart. He hasn't got shit all over him. It's only a model. It's only a model.
-
-Bring her forward! I don't want to talk to you no more, you empty-headed animal food trough water! I fart in your general direction! Your mother was a hamster and your father smelt of elderberries! Now leave 
-
-\section{Sectie met figuur}
-
-De {\LaTeX} figure-omgeving bepaalt zelf waar een afbeelding komt en dat is meestal niet op de plek in de tekst waar de figure-omgeving gedefinieerd wordt. Als je wilt forceren dat afbeeldingen toch in de flow van de tekst blijven, dan kan je dat zoals hieronder:
+\vspace{0.7cm}
 
 \begin{center}
   \captionsetup{type=figure}
-  \includegraphics[width=1.0\linewidth]{grail}
-  \captionof{figure}{He hasn't got shit all over him. The nose? Where'd you get the coconuts? What do you mean? We shall say `Ni' again to you, if you do not appease us}
+  \includegraphics[width=0.85\linewidth]{GP-Abonnementen.png}
+  \captionof{figure}{Overzicht van abonnementen en terugkerende betalingen}
 \end{center}
 
-Let er wel op dat dit tot problemen met bladschikking kan leiden.
+\vspace{1cm}
 
-\section{Conclusies}
+\section{Technische Implementatie}
 
-Don't underestimate the Force. Oh God, my uncle. How am I ever gonna explain this? I suggest you try it again, Luke. This time, let go your conscious self and act on instinct. Don't be too proud of this technological terror you've constructed. The ability to destroy a planet is insignificant next to the power of the Force.
+De applicatie is gebouwd met moderne webtechnologieën:
 
-\section{Toekomstig onderzoek}
+\begin{itemize}
+    \item \textbf{Frontend}: Next.js met TypeScript en Tailwind CSS
+    \item \textbf{Backend}: Supabase (PostgreSQL, Auth, Storage)
+    \item \textbf{Beveiliging}: Row Level Security, end-to-end encryptie
+\end{itemize}
 
-I care. So, what do you think of her, Han? No! Alderaan is peaceful. We have no weapons. You can't possibly… I have traced the Rebel spies to her. Now she is my only link to finding their secret base.
+\vspace{0.7cm}
 
-Kid, I've flown from one side of this galaxy to the other. I've seen a lot of strange stuff, but I've never seen anything to make me believe there's one all-powerful Force controlling everything. There's no mystical energy field that controls my destiny. It's all a lot of simple tricks and nonsense. You are a part of the Rebel Alliance and a traitor! Take her away! 
+\begin{center}
+  \captionsetup{type=figure}
+  \includegraphics[width=0.85\linewidth]{GP-Dashboard.png}
+  \captionof{figure}{Dashboard van de applicatie met overzicht van financiële statistieken en recente transacties}
+\end{center}
+
+\vspace{1cm}
+
+\vfill
+\null
+\columnbreak
+
+\section{Belgische Markt}
+
+Het systeem is specifiek ontworpen voor de Belgische markt met aandacht voor:
+
+\begin{itemize}
+    \item Integratie met Belgische banken via PSD2
+    \item Ondersteuning van Belgische betaalmethoden
+    \item Compliance met Belgische privacywetgeving
+    \item Meertalige interface (Nederlands/Frans)
+\end{itemize}
+
+\vspace{1cm}
+
+\section{Toekomst}
+
+De volgende stappen in de ontwikkeling omvatten:
+
+\begin{itemize}
+    \item Implementatie van PSD2 bankintegratie
+    \item Uitbreiding van betaalmethoden
+    \item Toevoegen van geavanceerde rapportages
+    \item Integratie met Belgische nutsbedrijven
+    \item Mobiele applicatie ontwikkeling
+\end{itemize}
+
+\vspace{1.5cm}
 
 \end{multicols}
+
+\vspace{2cm}
+
+\begin{center}
+\textcolor{gray}{\large Voor meer informatie: neem contact op via bram.arno@student.hogent.be}
+\end{center}
+
 \end{document}

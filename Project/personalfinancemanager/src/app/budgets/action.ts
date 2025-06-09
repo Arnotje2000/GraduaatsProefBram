@@ -3,7 +3,7 @@
 import { redirect } from 'next/navigation'
 import { createClient } from '@/utils/supabase/server'
 import { getBudgets as fetchBudgets, getCategories as fetchCategories, getBudgetProgress as fetchBudgetProgress, getBudgetsProgress as fetchBudgetsProgress } from '@/API/BudgetsPage'
-import { Budget, Insertable, Updateable } from '@/types/database.types'
+import { Budget, Insertable, Updateable, BudgetProgress, BudgetFormData, Category } from '@/types/database.types'
 
 export async function logout() {
   const supabase = await createClient()
@@ -28,7 +28,7 @@ export async function getBudgetsForUser() {
       try {
         await deactivateExpiredBudget(budget)
       } catch (error) {
-        console.error('Failed to deactivate expired budget:', error)
+        // console.error('Failed to deactivate expired budget:', error)
       }
     }
   }
@@ -37,83 +37,184 @@ export async function getBudgetsForUser() {
   return await fetchBudgets(userData.user.id)
 }
 
-export async function getCategories() {
-  return await fetchCategories();
+export async function getCategories(): Promise<Category[] | null> {
+  try {
+    const supabase = await createClient()
+    const { data: { user } } = await supabase.auth.getUser()
+
+    if (!user) {
+      throw new Error('User not authenticated')
+    }
+
+    const { data, error } = await supabase
+      .from('categories')
+      .select('*')
+      .order('name')
+
+    if (error) {
+      // console.error('Error fetching categories:', error)
+      return null
+    }
+
+    return data
+  } catch (error) {
+    // console.error('Error fetching categories:', error)
+    return null
+  }
 }
 
 export async function getBudgetProgressData(budgetId: string) {
   return await fetchBudgetProgress(budgetId)
 }
 
-export async function getBudgetsProgressData(budgetIds: string[]) {
-  return await fetchBudgetsProgress(budgetIds);
+interface BudgetWithCategory {
+  id: string
+  total_amount: number
+  remaining_amount: number
+  category_id: string
+  categories: {
+    name: string
+  }
 }
 
-export async function createBudget(budget: any) {
-  const supabase = await createClient()
-  const { data: userData } = await supabase.auth.getUser()
-  
-  if (!userData?.user) {
-    throw new Error('User not authenticated')
+export async function getBudgetsProgressData(): Promise<BudgetProgress[] | null> {
+  try {
+    const supabase = await createClient()
+    const { data: { user } } = await supabase.auth.getUser()
+    
+    if (!user) {
+      // console.error('User not authenticated')
+      return null
+    }
+
+    const { data: budgets, error: budgetsError } = await supabase
+      .from('budgets')
+      .select(`
+        id,
+        total_amount,
+        remaining_amount,
+        category_id,
+        categories!inner (
+          name
+        )
+      `)
+      .eq('user_id', user.id)
+      .eq('is_active', true)
+      .returns<BudgetWithCategory[]>()
+
+    if (budgetsError) {
+      // console.error('Error fetching budgets:', budgetsError)
+      return null
+    }
+
+    return budgets.map(budget => ({
+      budget_id: budget.id,
+      total_amount: budget.total_amount,
+      remaining_amount: budget.remaining_amount,
+      category_id: budget.category_id,
+      category_name: budget.categories.name
+    }))
+  } catch (error) {
+    // console.error('Error in getBudgetsProgressData:', error)
+    return null
   }
-
-  const { data, error } = await supabase
-    .from('budgets')
-    .insert({
-      ...budget,
-      total_amount: budget.amount,
-      remaining_amount: budget.amount,
-      user_id: userData.user.id
-    })
-    .select()
-    .single()
-
-  if (error) {
-    throw new Error('Failed to create budget')
-  }
-
-  return data
 }
 
-export async function updateBudget(id: string, budget: any) {
-  const supabase = await createClient()
-  const { data: userData } = await supabase.auth.getUser()
-  
-  if (!userData?.user) {
-    throw new Error('User not authenticated')
+export async function createBudget(budgetData: BudgetFormData & { user_id: string; remaining_amount: number }): Promise<Budget | null> {
+  try {
+    const supabase = await createClient()
+    const { data: { user } } = await supabase.auth.getUser()
+
+    if (!user) {
+      throw new Error('User not authenticated')
+    }
+
+    const { data, error } = await supabase
+      .from('budgets')
+      .insert({
+        user_id: budgetData.user_id,
+        category_id: budgetData.category_id,
+        total_amount: budgetData.total_amount,
+        remaining_amount: budgetData.remaining_amount,
+        period: budgetData.period,
+        start_date: budgetData.start_date,
+        end_date: budgetData.end_date || null,
+        is_active: budgetData.is_active
+      })
+      .select()
+      .single()
+
+    if (error) {
+      // console.error('Error creating budget:', error)
+      return null
+    }
+
+    return data
+  } catch (error) {
+    // console.error('Error creating budget:', error)
+    return null
   }
-
-  const { data, error } = await supabase
-    .from('budgets')
-    .update(budget)
-    .eq('id', id)
-    .eq('user_id', userData.user.id)
-    .select()
-    .single()
-
-  if (error) {
-    throw new Error('Failed to update budget')
-  }
-
-  return data
 }
 
-export async function deleteBudget(id: string) {
-  const supabase = await createClient()
-  const { data: userData } = await supabase.auth.getUser()
-  
-  if (!userData?.user) {
-    throw new Error('User not authenticated')
+export async function updateBudget(id: string, budgetData: BudgetFormData & { user_id: string; remaining_amount: number }): Promise<Budget | null> {
+  try {
+    const supabase = await createClient()
+    const { data: { user } } = await supabase.auth.getUser()
+
+    if (!user) {
+      throw new Error('User not authenticated')
+    }
+
+    const { data, error } = await supabase
+      .from('budgets')
+      .update({
+        category_id: budgetData.category_id,
+        total_amount: budgetData.total_amount,
+        remaining_amount: budgetData.remaining_amount,
+        period: budgetData.period,
+        start_date: budgetData.start_date,
+        end_date: budgetData.end_date || null,
+        is_active: budgetData.is_active
+      })
+      .eq('id', id)
+      .select()
+      .single()
+
+    if (error) {
+      // console.error('Error updating budget:', error)
+      return null
+    }
+
+    return data
+  } catch (error) {
+    // console.error('Error updating budget:', error)
+    return null
   }
+}
 
-  const { error } = await supabase
-    .from('budgets')
-    .delete()
-    .eq('id', id)
-    .eq('user_id', userData.user.id)
+export async function deleteBudget(id: string): Promise<boolean> {
+  try {
+    const supabase = await createClient()
+    const { data: { user } } = await supabase.auth.getUser()
 
-  if (error) {
-    throw new Error('Failed to delete budget')
+    if (!user) {
+      throw new Error('User not authenticated')
+    }
+
+    const { error } = await supabase
+      .from('budgets')
+      .delete()
+      .eq('id', id)
+
+    if (error) {
+      console.error('Error deleting budget:', error)
+      return false
+    }
+
+    return true
+  } catch (error) {
+    console.error('Error deleting budget:', error)
+    return false
   }
 }
 

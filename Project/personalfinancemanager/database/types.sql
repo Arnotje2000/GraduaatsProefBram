@@ -1,14 +1,12 @@
 -- Account types
 insert into public.types (id, name, description, entity_type) values
 (uuid_generate_v4(), 'Spaarrekening', 'Rekening voor het sparen van geld', 'account'),
-(uuid_generate_v4(), 'Zichtrekening', 'Dagelijkse bankrekening voor transacties', 'account'),
-(uuid_generate_v4(), 'Beleggingsrekening', 'Rekening voor het beleggen van geld', 'account');
+(uuid_generate_v4(), 'Zichtrekening', 'Dagelijkse bankrekening voor transacties', 'account');
 
 -- Transaction types
 insert into public.types (id, name, description, entity_type) values
 (uuid_generate_v4(), 'Inkomen', 'Geld dat binnenkomt', 'transaction'),
-(uuid_generate_v4(), 'Uitgave', 'Geld dat uitgaat', 'transaction'),
-(uuid_generate_v4(), 'Overboeking', 'Geld overboeken tussen rekeningen', 'transaction');
+(uuid_generate_v4(), 'Uitgave', 'Geld dat uitgaat', 'transaction');
 
 -- Payment method types
 insert into public.types (id, name, description, entity_type) values

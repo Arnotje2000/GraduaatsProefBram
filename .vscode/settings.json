@@ -26,42 +26,20 @@
     ],
     "latex-workshop.latex.tools": [
         {
-            "args": [
-                "-f",
-                "-xelatex",
-                "-shell-escape",
-                "-synctex=1",
-                "-interaction=nonstopmode",
-                "-file-line-error",
-                "-outdir=%OUTDIR%",
-                "%DOC%"
-            ],
-            "command": "latexmk",
-            "env": {},
-            "name": "latexmk"
-        },
-        {
-            "args": [
-                "-synctex=1",
-                "-interaction=nonstopmode",
-                "-shell-escape",
-                "-output-directory=%OUTDIR%",
-                "-file-line-error",
-                "%DOC%"
-            ],
+            "name": "xelatex",
             "command": "xelatex",
-            "env": {},
-            "name": "xelatex"
+            "args": [
+                "-shell-escape",
+                "-synctex=1",
+                "-interaction=nonstopmode",
+                "-file-line-error",
+                "%DOC%"
+            ]
         },
         {
-            "args": [
-                "--input-directory=%OUTDIR%",
-                "--output-directory=%OUTDIR%",
-                "%DOCFILE%"
-            ],
+            "name": "biber",
             "command": "biber",
-            "env": {},
-            "name": "biber"
+            "args": ["%DOCFILE%"]
         }
     ],
     "latex-workshop.view.pdf.viewer": "tab",

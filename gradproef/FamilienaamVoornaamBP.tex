@@ -21,19 +21,18 @@
 %% \usepackage[chapter]{minted}
 %% If you compile with the make_thesis.{bat,sh} script, use the following
 %% import instead:
-\usepackage[section]{minted}
+\usepackage[section,outputdir=../output]{minted}
 \usemintedstyle{solarized-light}
-
-%% Formatting for minted environments.
-\setminted{%
+\setminted{
     autogobble,
     frame=lines,
     breaklines,
     linenos,
     tabsize=4
 }
+\usepackage{bookmark}
 
-%% Ensure the list of listings is in the table of contents
+%% Formatting for minted environments.
 \renewcommand\listoflistingscaption{%
     \IfLanguageName{dutch}{Lijst van codefragmenten}{List of listings}
 }
@@ -110,7 +109,7 @@
 
 % If you included tables and/or source code listings, uncomment the appropriate
 % lines.
-\listoftables
+% \listoftables
 
 \listoflistings
 

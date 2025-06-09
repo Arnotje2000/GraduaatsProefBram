@@ -211,7 +211,7 @@ export interface Database {
           user_id: string
           category_id: string | null
           amount: number
-          period: 'monthly' | 'yearly'
+          period: 'weekly' | 'monthly' | 'yearly'
           start_date: string
           end_date: string
           is_active: boolean
@@ -223,7 +223,7 @@ export interface Database {
           user_id: string
           category_id?: string | null
           amount: number
-          period: 'monthly' | 'yearly'
+          period: 'weekly' | 'monthly' | 'yearly'
           start_date: string
           end_date: string
           is_active?: boolean
@@ -235,7 +235,7 @@ export interface Database {
           user_id?: string
           category_id?: string | null
           amount?: number
-          period?: 'monthly' | 'yearly'
+          period?: 'weekly' | 'monthly' | 'yearly'
           start_date?: string
           end_date?: string
           is_active?: boolean
@@ -445,13 +445,42 @@ export type TransactionWithJoins = Transaction & {
   };
 }
 
-export type Budget = Tables<'budgets'> & {
-  total_amount?: number;
-  remaining_amount?: number;
-};
+export interface Budget {
+  id: string
+  user_id: string
+  category_id: string
+  total_amount: number
+  remaining_amount: number | null
+  period: 'weekly' | 'monthly' | 'yearly'
+  start_date: string
+  end_date: string | null
+  is_active: boolean
+  created_at?: string
+  updated_at?: string
+  amount?: number // For backward compatibility
+  category?: Category | null
+}
+
+export interface BudgetProgress {
+  budget_id: string
+  total_amount: number
+  remaining_amount: number
+  category_id: string
+  category_name: string
+}
 
 export type Currency = Tables<'currencies'>
 export type Type = Tables<'types'>
 export type Icon = Tables<'icons'>
 export type Color = Tables<'colors'>
 export type Provider = Tables<'providers'>
+
+export interface BudgetFormData {
+  category_id: string
+  total_amount: number
+  period: 'weekly' | 'monthly' | 'yearly'
+  period_count: number
+  start_date: string
+  end_date: string | null
+  is_active: boolean
+}

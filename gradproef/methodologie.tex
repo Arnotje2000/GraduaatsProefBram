@@ -2,22 +2,6 @@
 %% Methodologie
 %%=============================================================================
 
-% Configure minted package
-\usepackage{minted}
-\usepackage{bookmark}
-\setminted{
-    frame=single,
-    framesep=2mm,
-    baselinestretch=1.2,
-    fontsize=\small,
-    breaklines=true,
-    breakanywhere=true,
-    numbers=left,
-    numberstyle=\tiny\color{gray},
-    numbersep=5pt,
-    bgcolor=gray!10
-}
-
 \chapter{\IfLanguageName{dutch}{Methodologie}{Methodology}}%
 \label{ch:methodologie}
 
@@ -29,186 +13,248 @@ Het project is opgedeeld in vijf hoofdpunten: literatuurstudie en marktanalyse, 
 
 \section{Literatuurstudie en Marktanalyse}
 
-De eerste fase bestond uit een literatuurstudie, zoals beschreven in Hoofdstuk~\ref{ch:stand-van-zaken}. Tijdens deze fase werd de focus gericht op het verwerven van inzicht in bestaande PFMS oplossingen, het analyseren van technologische mogelijkheden, het identificeren van best practices, en het onderzoeken van Belgische marktspecificaties. Deze analyse resulteerde in een gedetailleerd overzicht van de stand van zaken en een onderbouwde keuze voor de te gebruiken technologieën.
+De eerste fase bestond uit een literatuurstudie, zoals beschreven in Hoofdstuk~\ref{ch:stand-van-zaken}. Tijdens deze fase werd de focus gericht op het verwerven van inzicht in bestaande PFMS-oplossingen, het analyseren van technologische mogelijkheden, het identificeren van best practices en het onderzoeken van Belgische marktspecificaties. 
+
+Deze analyse resulteerde in een gedetailleerd overzicht van de stand van zaken en een onderbouwde keuze voor de te gebruiken technologieën.
 
 \section{Systeemontwerp}
 
-Het systeemontwerp is opgedeeld in drie hoofdcomponenten: architectuur, interface design en beveiligingsontwerp. Voor de architectuur hebben we gekozen voor een moderne stack met Next.js voor de frontend en Supabase voor de backend, inclusief een zorgvuldig ontworpen database structuur en API architectuur. Er is specifieke aandacht voor responsive design en een intuïtieve navigatiestructuur.
+Het systeemontwerp is opgedeeld in drie hoofdcomponenten: architectuur, interface design en beveiligingsontwerp. Voor de architectuur hebben we gekozen voor een moderne stack met Next.js voor de frontend en Supabase voor de backend, inclusief een zorgvuldig ontworpen database structuur en API architectuur. 
+
+Er is specifieke aandacht voor responsive design en een intuïtieve navigatiestructuur.
 
 \section{Implementatie}
 
-De implementatiefase is uitgevoerd volgens een iteratieve aanpak, waarbij er gebruik wordt gemaakt van moderne ontwikkelpraktijken en tools. Voor de frontend hebben we gekozen voor Next.js 15 met Page Router (Page router is meer geschikt voor dit ontwerp omdat het eerder kleinschalig is), TypeScript voor type-veilige code en Tailwind CSS voor styling. De backend is gebouwd op Supabase als Backend-as-a-Service oplossing, met PostgreSQL als database, Row Level Security voor data bescherming, en Supabase Auth voor authenticatie. Voor de ontwikkeling hebben we gebruik gemaakt van Devops voor versiebeheer en code hosting.
+De implementatiefase is uitgevoerd volgens een iteratieve aanpak, waarbij er gebruik wordt gemaakt van moderne ontwikkelpraktijken en tools. Voor de frontend hebben we gekozen voor Next.js 15 met Page Router (Page Router is meer geschikt voor dit ontwerp omdat het eerder kleinschalig is), TypeScript voor type-veilige code en Tailwind CSS voor styling. 
 
-De implementatie is uitgevoerd in vier fasen. De eerste fase richtte zich op project setup en basis infrastructuur, waaronder het opzetten van het Next.js project, configureren van Supabase, implementeren van basis authenticatie. In de tweede fase hebben we de core functionaliteiten ontwikkeld, zoals het database schema, bankintegratie, transactie management, budget functionaliteit en abonnement tracking. De derde fase was gericht op de gebruikersinterface, met de ontwikkeling van responsive layouts, dashboard, transactie overzicht, budget visualisaties en abonnement management interface. De laatste fase concentreerde zich op integratie en beveiliging, met implementatie van Row Level Security.
+De backend is gebouwd op Supabase als Backend-as-a-Service oplossing, met PostgreSQL als database, Row Level Security voor data bescherming, en Supabase Auth voor authenticatie. Voor de ontwikkeling hebben we gebruikgemaakt van Devops voor versiebeheer en code hosting.
 
-De codebase is georganiseerd in een modulaire structuur met aparte directories voor components, features, lib, API, types en styles. Het database schema is opgebouwd rond zes hoofdtabellen: Users, Accounts, Transactions, Budgets, Subscriptions en Categories. De API volgt REST principes met endpoints voor auth, accounts, transactions, budgets, subscriptions en analytics. Voor de beveiliging hebben we JWT-based authenticatie, Row Level Security, API rate limiting, input validatie, CORS configuratie en data encryptie geïmplementeerd.
+De implementatie is uitgevoerd in vier fasen:
 
-Een belangrijk onderdeel van de implementatie is de budgetfunctionaliteit. Hieronder worden de belangrijkste codefragmenten besproken die samen de basis vormen van het budgetbeheer in de applicatie. er wordt voorlopig gekozen voor budget ipv abonnement omdat het nog niet volledig is ontwikkeld.
+\begin{enumerate}
+    \item De eerste fase richtte zich op project setup en basis infrastructuur, waaronder het opzetten van het Next.js project, configureren van Supabase, implementeren van basis authenticatie.
+    
+    \item In de tweede fase hebben we de core functionaliteiten ontwikkeld, zoals het database schema, bankintegratie, transactie management, budget functionaliteit en abonnement tracking.
+    
+    \item De derde fase was gericht op de gebruikersinterface, met de ontwikkeling van responsive layouts, dashboard, transactie overzicht, budget visualisaties en abonnement management interface.
+    
+    \item De laatste fase concentreerde zich op integratie en beveiliging, met implementatie van Row Level Security.
+\end{enumerate}
 
-% --- 1. Ophalen van budgetten ---
-De API voor het ophalen van budgetten maakt gebruik van Supabase's querymogelijkheden om gerelateerde data op te halen:
+De codebase is georganiseerd in een modulaire structuur met aparte directories voor components, features, lib, API, types en styles. Het database schema is opgebouwd rond zes hoofdtabellen: Users, Accounts, Transactions, Budgets, Subscriptions en Categories. 
+
+De API volgt REST-principes met endpoints voor auth, accounts, transactions, budgets, subscriptions en analytics. Voor de beveiliging maken we gebruik van Supabase Auth, wat een complete authenticatieoplossing biedt met ingebouwde beveiligingsfuncties zoals Row Level Security, API rate limiting, inputvalidatie, CORS-configuratie en data-encryptie.
+
+Supabase Auth biedt een veilige en schaalbare authenticatie-oplossing met de volgende kenmerken:
+\begin{itemize}
+    \item \textbf{Multi-provider authenticatie}: Ondersteuning voor email/wachtwoord, magic links, OAuth providers (Google, GitHub, etc.), en phone authentication
+    \item \textbf{Ingebouwde beveiliging}: Automatische bescherming tegen brute force aanvallen, rate limiting, en veilige sessie management
+    \item \textbf{Row Level Security}: Geïntegreerde database-beveiliging op rij-niveau
+    \item \textbf{Real-time sessie management}: Automatische sessie vernieuwing en beheer
+    \item \textbf{GDPR compliance}: Ingebouwde tools voor data privacy en gebruikersrechten
+\end{itemize}
+
+De authenticatie wordt geïmplementeerd via de Supabase-clientlibrary, die een eenvoudige interface biedt voor het beheren van gebruikerssessies en toegangsrechten. Dit zorgt voor een veilige en betrouwbare authenticatieoplossing zonder de complexiteit van het zelf implementeren van JWT-tokens of andere beveiligingsmechanismen.
+
+Een belangrijk onderdeel van de implementatie is het beheer van abonnementen. In de applicatie wordt de structuur van een abonnement vastgelegd in een TypeScript-interface. Elk abonnement bevat onder andere een naam, bedrag, frequentie, start- en einddatum, en optioneel een categorie of betaalmethode. Dit zorgt ervoor dat alle relevante informatie over een abonnement op een gestructureerde manier wordt opgeslagen en verwerkt.
 
 \begin{minted}[frame=lines,framesep=2mm,baselinestretch=1.2,fontsize=\footnotesize,linenos]{typescript}
-export async function getBudgets(userId: string) {
-  const supabase = await createClient();
-  const { data, error } = await supabase
-    .from('budgets')
-    .select(`
-      *,
-      category:categories(
-        id,
-        name,
-        color:colors(
-          name,
-          hex_value
-        ),
-        icon:icons(
-          name,
-          path
-        )
-      )
-    `)
-    .eq('user_id', userId)
-    .order('created_at', { ascending: false });
-
-  if (error) {
-    return [];
-  }
-
-  return data;
+interface Subscription {
+  id: string;
+  user_id: string;
+  name: string;
+  description: string | null;
+  amount: number;
+  frequency: 'daily' | 'weekly' | 'monthly' | 'yearly';
+  start_date: string;
+  end_date: string | null;
+  category_id: string | null;
+  payment_method_id: string | null;
+  created_at: string;
 }
 \end{minted}
-\captionof{listing}{Ophalen van budgetten voor een gebruiker}
-\label{lst:get-budgets}
+\captionof{listing}{TypeScript-interface voor een abonnement}
+\label{lst:subscription-interface}
+\vspace{0.5cm}
+Zie codefragment~\ref{lst:subscription-interface} voor de interface van een abonnement.
 
-% --- 2. Berekenen van budgetvoortgang ---
-Voor het berekenen van de voortgang van een budget wordt de volgende functie gebruikt:
+Voor het beheren van de status van abonnementen in de gebruikersinterface worden React-hooks gebruikt. De lijst van abonnementen wordt bijgehouden in de state, net als de status van het aanmaakdialoogvenster en het geselecteerde abonnement voor bewerking. Hierdoor kan de gebruiker eenvoudig nieuwe abonnementen toevoegen, bestaande abonnementen bewerken of verwijderen, en het overzicht behouden over alle actieve en historische abonnementen.
 
 \begin{minted}[frame=lines,framesep=2mm,baselinestretch=1.2,fontsize=\footnotesize,linenos]{typescript}
-export async function getBudgetProgress(budgetId: string) {
-  const supabase = await createClient();
-  
-  const { data: budget } = await supabase
-    .from('budgets')
-    .select('*')
-    .eq('id', budgetId)
-    .single();
-
-  const { data: transactions } = await supabase
-    .from('transactions')
-    .select('amount')
-    .eq('category_id', budget.category_id)
-    .gte('date', budget.start_date)
-    .lte('date', budget.end_date);
-
-  const totalSpent = transactions.reduce((sum, transaction) => 
-    sum + Math.abs(transaction.amount), 0);
-  const progress = Math.round((totalSpent / budget.amount) * 100);
-
-  return {
-    totalSpent: -totalSpent,
-    progress: Math.min(progress, 100),
-    budgetAmount: budget.amount
-  };
-}
+const [subscriptions, setSubscriptions] = useState(initialSubscriptions);
+const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
+const [selectedSubscription, setSelectedSubscription] = useState<Subscription | null>(null);
 \end{minted}
-\captionof{listing}{Berekenen van de voortgang van een budget}
-\label{lst:get-budget-progress}
+\captionof{listing}{State management voor abonnementen met React hooks}
+\label{lst:subscription-state-hooks}
+\vspace{0.5cm}
+Zie codefragment~\ref{lst:subscription-state-hooks} voor het beheer van de state van abonnementen.
 
-% --- 3. Authenticatie en ophalen van de gebruiker ---
-Om budgetten te kunnen beheren, moet de applicatie weten welke gebruiker is ingelogd. Dit gebeurt via Supabase-authenticatie. Onderstaande functie controleert of er een gebruiker is ingelogd en haalt de gebruikersinformatie op:
+Om de gebruikerservaring te verbeteren, worden voor veelvoorkomende abonnementen standaardlogo's getoond. Hiervoor wordt een lijst van bekende abonnementen met bijbehorende logo's bijgehouden. Wanneer een abonnement niet in deze lijst voorkomt, wordt een standaardicoon getoond. De functie \texttt{getLogoForSubscription} zoekt op basis van de naam het juiste logo op.
 
-\begin{minted}[frame=lines,framesep=2mm,baselinestretch=1.2,fontsize=\footnotesize,linenos]{typescript}
-export async function getBudgetsForUser() {
-  const supabase = await createClient()
-  const { data: userData } = await supabase.auth.getUser()
-  
-  if (!userData?.user) {
-    return []
-  }
-  // ...
-}
+\begin{minted}[breaklines=true, frame=lines,framesep=2mm,baselinestretch=1.2,fontsize=\footnotesize,linenos]{typescript}
+const DEFAULT_SUBSCRIPTIONS = [
+  {
+    name: 'Netflix',
+    logo: 'https://pabphkusllqawrzjjijc.supabase.co/storage/v1/object/sign/icons/netflix.jpg?token=...',
+  },
+  {
+    name: 'Spotify',
+    logo: 'https://pabphkusllqawrzjjijc.supabase.co/storage/v1/object/sign/icons/spotify.png?token=...',
+  },
+  // ... andere abonnementen
+];
+
+const DEFAULT_ICON = '/icons/abbo.png';
+
+const getLogoForSubscription = (name: string) => {
+  const found = DEFAULT_SUBSCRIPTIONS.find(s => s.name.toLowerCase() === name.toLowerCase());
+  return found ? found.logo : DEFAULT_ICON;
+};
 \end{minted}
-\captionof{listing}{Authenticatie en ophalen van de ingelogde gebruiker}
-\label{lst:auth-get-user}
+\captionof{listing}{Standaardlogo's voor abonnementen en het ophalen van het juiste logo}
+\label{lst:subscription-logos}
+\vspace{0.5cm}
+Zoals geïllustreerd in codefragment~\ref{lst:subscription-logos} worden standaardlogo's opgehaald.
 
-% --- 4. Aanmaken en updaten van budgetten ---
-Het aanmaken en bijwerken van budgetten gebeurt via onderstaande functies. Ze controleren eerst of de gebruiker is ingelogd en voeren daarna de gewenste database-operatie uit. Dit zorgt ervoor dat alleen geauthenticeerde gebruikers hun eigen budgetten kunnen beheren:
+De constante \texttt{DEFAULT\_SUBSCRIPTIONS} bevat een lijst van vooraf gedefinieerde abonnementen met hun logo's. \texttt{DEFAULT\_ICON} is het fallback-icoon voor niet-standaard abonnementen. De functie \texttt{getLogoForSubscription} zoekt het juiste logo op basis van de naam van het abonnement.
+
+Het toevoegen en bijwerken van abonnementen gebeurt via specifieke handler-functies. De functie \texttt{handleCreateSubscription} verwerkt het aanmaken van een nieuw abonnement, terwijl \texttt{handleUpdateSubscription} het bijwerken van een bestaand abonnement afhandelt. Beide functies maken gebruik van async/await voor de database-operaties en implementeren foutafhandeling met try/catch. Na een succesvolle operatie wordt de state van de component bijgewerkt, zodat de wijzigingen direct zichtbaar zijn voor de gebruiker.
 
 \begin{minted}[frame=lines,framesep=2mm,baselinestretch=1.2,fontsize=\footnotesize,linenos]{typescript}
-export async function createBudget(budget: any) {
-  const supabase = await createClient()
-  const { data: userData } = await supabase.auth.getUser()
-  
-  if (!userData?.user) {
-    throw new Error('User not authenticated')
+const handleCreateSubscription = async (e: React.FormEvent) => {
+  e.preventDefault();
+  try {
+    const newSubscription = await createSubscription(
+      formData.name,
+      formData.description || null,
+      parseFloat(formData.amount),
+      formData.frequency,
+      formData.startDate,
+      formData.endDate || null,
+      formData.categoryId || null,
+      formData.paymentMethodId || null
+    );
+    setSubscriptions([newSubscription, ...subscriptions]);
+    setIsCreateDialogOpen(false);
+    // Reset form
+  } catch (error) {
+    console.error('Error creating subscription:', error);
   }
+};
 
-  const { data, error } = await supabase
-    .from('budgets')
-    .insert({
-      ...budget,
-      user_id: userData.user.id
-    })
-    .select()
-    .single()
+const handleUpdateSubscription = async (e: React.FormEvent) => {
+  e.preventDefault();
+  if (!selectedSubscription) return;
 
-  if (error) {
-    throw new Error('Failed to create budget')
+  try {
+    const updatedSubscription = await updateSubscription(selectedSubscription.id, {
+      name: formData.name,
+      description: formData.description || null,
+      amount: parseFloat(formData.amount),
+      frequency: formData.frequency,
+      start_date: formData.startDate,
+      end_date: formData.endDate || null,
+      category_id: formData.categoryId || null,
+      payment_method_id: formData.paymentMethodId || null
+    });
+
+    setSubscriptions(subscriptions.map(sub => 
+      sub.id === updatedSubscription.id ? updatedSubscription : sub
+    ));
+    setIsEditDialogOpen(false);
+  } catch (error) {
+    console.error('Error updating subscription:', error);
   }
-
-  return data
-}
-
-export async function updateBudget(id: string, budget: any) {
-  const supabase = await createClient()
-  const { data: userData } = await supabase.auth.getUser()
-  
-  if (!userData?.user) {
-    throw new Error('User not authenticated')
-  }
-
-  const { data, error } = await supabase
-    .from('budgets')
-    .update(budget)
-    .eq('id', id)
-    .eq('user_id', userData.user.id)
-    .select()
-    .single()
-
-  if (error) {
-    throw new Error('Failed to update budget')
-  }
-
-  return data
-}
+};
 \end{minted}
-\captionof{listing}{Aanmaken en updaten van budgetten}
-\label{lst:create-update-budget}
+\captionof{listing}{Aanmaken en bijwerken van abonnementen met React handlers}
+\label{lst:subscription-create-update}
+\vspace{0.5cm}
+Zie codefragment~\ref{lst:subscription-create-update} voor de handlerfuncties voor abonnementen.
 
-% --- 5. Hoofdcomponent van de budgetpagina ---
-De hoofdcomponent van de budgetpagina zorgt voor de authenticatie, het ophalen van de budgetten en het tonen van de juiste interface. Dit fragment toont hoe de gebruiker wordt gecontroleerd en hoe de budgetten worden opgehaald en weergegeven:
+Om de gebruiksvriendelijkheid te verhogen bij een groot aantal abonnementen, wordt paginering toegepast. Hiermee worden slechts een beperkt aantal abonnementen per pagina getoond, en kan de gebruiker eenvoudig door de verschillende pagina's navigeren. De onderstaande code toont hoe de paginering wordt geïmplementeerd:
 
 \begin{minted}[frame=lines,framesep=2mm,baselinestretch=1.2,fontsize=\footnotesize,linenos]{typescript}
-export default async function BudgetsPage() {
-  const supabase = await createClient();
-  const { data: userData, error: userError } = await supabase.auth.getUser();
-  if (userError || !userData?.user) {
-    redirect("/login");
-  }
+const SUBSCRIPTIONS_PER_PAGE = 6;
+const [currentPage, setCurrentPage] = useState(1);
+const indexOfLastSubscription = currentPage * SUBSCRIPTIONS_PER_PAGE;
+const indexOfFirstSubscription = indexOfLastSubscription - SUBSCRIPTIONS_PER_PAGE;
+const currentSubscriptions = subscriptions.slice(indexOfFirstSubscription, indexOfLastSubscription);
+const totalPages = Math.ceil(subscriptions.length / SUBSCRIPTIONS_PER_PAGE);
+\end{minted}
+\captionof{listing}{Paginering van abonnementen in de gebruikersinterface}
+\label{lst:subscription-pagination}
+\vspace{0.5cm}
+Zie codefragment~\ref{lst:subscription-pagination} voor de implementatie van paginering.
 
-  const budgets = await getBudgetsForUser();
+Hiermee wordt \texttt{SUBSCRIPTIONS\_PER\_PAGE} gebruikt om het aantal abonnementen per pagina te bepalen. \texttt{currentPage} houdt de huidige pagina bij, terwijl \texttt{indexOfFirstSubscription} en \texttt{indexOfLastSubscription} berekenen welke items getoond moeten worden. \texttt{currentSubscriptions} bevat alleen de abonnementen voor de huidige pagina, en \texttt{totalPages} berekent het totaal aantal pagina's.
 
-  return (
-    <div className="flex h-screen bg-gray-50">
-      {/* Sidebar en TopBar */}
-      <BudgetList budgets={budgets} />
+Voor de visuele weergave van een abonnement wordt gebruikgemaakt van een card-component, die zorgt voor een consistente en overzichtelijke presentatie. De Next.js Image-component wordt gebruikt voor geoptimaliseerde weergave van het logo, terwijl Tailwind CSS en Flexbox zorgen voor een moderne, responsive layout. De frequentie van het abonnement wordt conditioneel weergegeven in begrijpelijke taal.
+
+\begin{minted}[breaklines=true, frame=lines,framesep=2mm,baselinestretch=1.2,fontsize=\footnotesize,linenos]{tsx}
+<Card key={subscription.id} className="p-3">
+  <div className="flex justify-between items-start">
+    <div className="flex items-start">
+      <div className="w-10 h-10 mr-3 relative">
+        <Image
+          src={getLogoForSubscription(subscription.name)}
+          alt={subscription.name}
+          fill
+          className="object-contain rounded"
+        />
+      </div>
+      <div>
+        <h3 className="text-lg font-semibold text-gray-900">{subscription.name}</h3>
+        <p className="text-gray-700">{subscription.description}</p>
+        <div className="mt-2 space-y-1">
+          <p className="text-gray-800 text-sm">
+            Bedrag: {formatAmount(subscription.amount)}
+          </p>
+          <p className="text-gray-800 text-sm">
+            Frequentie: {{
+              daily: 'Dagelijks',
+              weekly: 'Wekelijks',
+              monthly: 'Maandelijks',
+              yearly: 'Jaarlijks'
+            }[subscription.frequency]}
+          </p>
+        </div>
+      </div>
     </div>
-  );
+  </div>
+</Card>
+\end{minted}
+\captionof{listing}{Visuele weergave van een abonnement met Card en Image componenten}
+\label{lst:subscription-card}
+\vspace{0.5cm}
+Zie codefragment~\ref{lst:subscription-card} voor de visuele component van een abonnement.
+
+Deze aanpak zorgt voor een gebruiksvriendelijke en aantrekkelijke presentatie van abonnementen, waarbij alle relevante informatie overzichtelijk wordt getoond en de interface zich aanpast aan verschillende schermgroottes.
+
+Om externe afbeeldingen veilig te kunnen gebruiken in de applicatie, wordt Next.js geconfigureerd om alleen specifieke externe bronnen toe te staan voor de Image-component. Dit gebeurt via de remotePatterns-instelling in het Next.js-configuratiebestand. Hiermee wordt voorkomen dat afbeeldingen van onbeveiligde of ongewenste bronnen worden geladen, wat bijdraagt aan de veiligheid en betrouwbaarheid van de applicatie.
+
+\begin{minted}[frame=lines,framesep=2mm,baselinestretch=1.2,fontsize=\footnotesize,linenos]{javascript}
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'pabphkusllqawrzjjijc.supabase.co',
+        port: '',
+        pathname: '/storage/v1/object/sign/**',
+      },
+    ],
+  },
 }
 \end{minted}
-\captionof{listing}{Hoofdcomponent van de budgetpagina: authenticatie en tonen van budgetten}
-\label{lst:budgetspage-main}
+\captionof{listing}{Configuratie van Next.js voor externe afbeeldingen}
+\label{lst:nextjs-remote-images}
+\vspace{0.5cm}
+Zie codefragment~\ref{lst:nextjs-remote-images} voor de Next.js-configuratie voor externe afbeeldingen.
+
+Deze configuratie ondersteunt het gebruik van de Next.js Image-component met externe bronnen en is een belangrijke beveiligingsmaatregel. De besproken codevoorbeelden illustreren verschillende moderne webdevelopmentconcepten, waaronder type safety met TypeScript, state management met React hooks, asynchrone operaties met async/await, foutafhandeling, component-based architecture, responsive design, image optimalisatie en security best practices.
 
 \subsection{Visueel ontwerp en gebruikerservaring}
 
@@ -250,13 +296,286 @@ In het portemonnee-scherm (zie Figuur~\ref{fig:portemonnee}) worden de verschill
   \label{fig:portemonnee}
 \end{figure}
 
+Een belangrijk onderdeel van de gebruikersinterface is het abonnementenoverzicht (zie Figuur~\ref{fig:abonnementen}). Op dit scherm krijgt de gebruiker een duidelijk overzicht van alle actieve abonnementen, inclusief de mogelijkheid om nieuwe abonnementen toe te voegen, bestaande te bewerken of te verwijderen. Dit overzicht helpt gebruikers om hun terugkerende kosten eenvoudig te beheren en te optimaliseren.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.8\textwidth]{GP-Abonnementen.png}
+  \caption[Overzicht van abonnementen]{Abonnementenoverzicht. Dit scherm toont alle actieve abonnementen van de gebruiker, met opties om abonnementen toe te voegen, te bewerken of te verwijderen.}
+  \label{fig:abonnementen}
+\end{figure}
+
 \section{Testen en Evaluatie}
 
-De testfase bestond uit twee punten, de API-testen via Postman en het testen van de website door een extern persoon die geen achtergrond heeft in IT.
+De testfase bestond uit twee hoofdpunten: API-testen via Postman en het testen van de website door een extern persoon die geen achtergrond heeft in IT. Deze aanpak zorgde voor een brede dekking van zowel technische als gebruikersaspecten van de applicatie.
 
-\section{Kwaliteitsborging}
+\vspace{0.5cm}
 
-Gedurende het hele project zijn verschillende maatregelen genomen om de kwaliteit te waarborgen. Deze omvatten code reviews en pair programming, continue integratie en deployment, automatische testing, uitgebreide documentatie en zorgvuldig versiebeheer. Deze methodologie heeft geresulteerd in een gestructureerde aanpak voor de ontwikkeling van het Personal Finance Management Systeem, waarbij elke fase zorgvuldig is gepland en uitgevoerd om een hoogwaardig eindproduct te garanderen.
+Voor de API-testen is een uitgebreide testsuite opgezet in Postman, waarbij alle endpoints systematisch zijn getest op functionaliteit, foutafhandeling en beveiliging. De testresultaten waren overwegend positief, met goede prestaties op het gebied van authenticatie, transactieverwerking, budgetbeheer en abonnementenbeheer.
+
+\vspace{0.5cm}
+
+Het gebruikersonderzoek werd uitgevoerd door een externe tester zonder IT-achtergrond, wat resulteerde in waardevolle inzichten over de gebruiksvriendelijkheid van de applicatie. De tester kreeg een reeks specifieke taken om uit te voeren, zoals het aanmaken van budgetten, beheren van abonnementen, bekijken van transacties en navigeren door het dashboard.
+
+\vspace{0.5cm}
+
+De resultaten van het gebruikersonderzoek waren positief, met goede feedback over de gebruiksvriendelijkheid, navigatiestructuur en visuele presentatie van de applicatie. De bevindingen hebben geleid tot enkele aanbevelingen voor toekomstige verbeteringen, die verder worden uitgewerkt in Hoofdstuk~\ref{ch:conclusie}.
+
+\vspace{0.5cm}
+
+\section{Beveiliging en Bankintegratie}
+
+Voor een productieversie van de applicatie zijn robuuste beveiligingsmaatregelen en bankintegratie essentieel. Hoewel deze aspecten niet zijn geïmplementeerd in de huidige versie, is er wel een gedetailleerd plan voor de implementatie ervan.
+
+\subsection{Beveiligingsmaatregelen}
+
+De beveiliging van de applicatie zou op verschillende niveaus worden geïmplementeerd:
+
+\begin{itemize}
+    \item \textbf{End-to-end encryptie}: Alle gevoelige financiële data zou worden versleuteld met AES-256 encryptie, zowel tijdens transmissie (via TLS 1.3) als in rust (in de database).
+    
+    \item \textbf{Authenticatie en autorisatie}: 
+    \begin{itemize}
+        \item Implementatie van OAuth 2.0 met OpenID Connect voor veilige authenticatie
+        \item Multi-factor authenticatie (MFA) voor extra beveiliging
+        \item Role-based access control (RBAC) voor gedetailleerde toegangscontrole
+        \item JWT tokens met korte levensduur en refresh token rotatie
+    \end{itemize}
+    
+    \item \textbf{Data bescherming}:
+    \begin{itemize}
+        \item Implementatie van Row Level Security in de database
+        \item Automatische data masking voor gevoelige informatie
+        \item Regular security audits en penetration testing
+        \item GDPR compliance met data retention policies
+    \end{itemize}
+    
+    \item \textbf{Infrastructuur beveiliging}:
+    \begin{itemize}
+        \item Web Application Firewall (WAF)
+        \item DDoS bescherming
+        \item Regular security updates en patches
+        \item Monitoring en logging van security events
+    \end{itemize}
+\end{itemize}
+
+\subsection{Bankintegratie via PSD2}
+
+Voor de integratie met Belgische banken zou gebruik worden gemaakt van de PSD2 (Payment Services Directive 2) API's. Deze integratie zou als volgt worden geïmplementeerd:
+
+\begin{enumerate}
+    \item \textbf{Registratie als TPP (Third Party Provider)}:
+    \begin{itemize}
+        \item Aanvraag van een PSD2 vergunning bij de Nationale Bank van België
+        \item Implementatie van eIDAS certificaten voor veilige communicatie
+        \item Registratie bij de verschillende Belgische banken
+    \end{itemize}
+    
+    \item \textbf{API Integratie}:
+    \begin{itemize}
+        \item Implementatie van de PSD2 API endpoints voor:
+        \begin{itemize}
+            \item Account informatie (AIS - Account Information Services)
+            \item Betalingsinitiatie (PIS - Payment Initiation Services)
+            \item Betalingsstatus (PIS)
+        \end{itemize}
+        \item Ondersteuning van verschillende bank-specifieke API's:
+        \begin{itemize}
+            \item KBC API
+            \item ING API
+            \item Belfius API
+            \item Argenta API
+        \end{itemize}
+    \end{itemize}
+    
+    \item \textbf{Gebruikersauthenticatie}:
+    \begin{itemize}
+        \item Implementatie van Strong Customer Authentication (SCA)
+        \item Ondersteuning van verschillende authenticatiemethoden:
+        \begin{itemize}
+            \item Itsme
+            \item Bank-app authenticatie
+            \item eID
+        \end{itemize}
+    \end{itemize}
+    
+    \item \textbf{Data synchronisatie}:
+    \begin{itemize}
+        \item Real-time synchronisatie van transacties
+        \item Automatische categorisering van transacties
+        \item Conflict resolutie bij dubbele transacties
+        \item Fallback mechanismen bij API storingen
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Implementatieplan}
+
+De implementatie van deze beveiligingsmaatregelen en bankintegratie zou in verschillende fasen plaatsvinden:
+
+\begin{enumerate}
+    \item \textbf{Fase 1: Basis beveiliging}
+    \begin{itemize}
+        \item Implementatie van basis encryptie
+        \item Setup van authenticatie systeem
+        \item Implementatie van logging en monitoring
+    \end{itemize}
+    
+    \item \textbf{Fase 2: PSD2 integratie}
+    \begin{itemize}
+        \item Registratie als TPP
+        \item Implementatie van basis PSD2 endpoints
+        \item Testen met sandbox omgevingen
+    \end{itemize}
+    
+    \item \textbf{Fase 3: Uitgebreide beveiliging}
+    \begin{itemize}
+        \item Implementatie van MFA
+        \item Setup van WAF
+        \item Uitgebreide data masking
+    \end{itemize}
+    
+    \item \textbf{Fase 4: Productie}
+    \begin{itemize}
+        \item Security audit
+        \item Performance testing
+        \item Gradual rollout naar productie
+    \end{itemize}
+\end{enumerate}
+
+Deze implementatie zou worden uitgevoerd in nauwe samenwerking met security-experts en banken, met regelmatige audits en tests om de veiligheid te waarborgen. Het is belangrijk om te benadrukken dat deze implementatie alleen zou plaatsvinden na grondige testing en validatie in een gecontroleerde omgeving.
+
+\section{Belgische Marktspecificaties}
+
+De focus op de Belgische markt brengt specifieke vereisten en uitdagingen met zich mee. Deze sectie beschrijft de unieke aspecten van de Belgische markt en hoe deze van invloed zijn op de applicatie.
+
+\subsection{Belgische Financiële Context}
+
+België heeft een unieke financiële context die verschilt van andere Europese landen:
+
+\begin{itemize}
+    \item \textbf{Multilingualiteit}: 
+    \begin{itemize}
+        \item Officiële talen: Nederlands, Frans en Duits
+        \item Impact op de applicatie:
+        \begin{itemize}
+            \item Volledige vertaling van de interface in alle officiële talen
+            \item Ondersteuning van meertalige transactieomschrijvingen
+            \item Lokalisatie van valutaformaten en datums
+        \end{itemize}
+    \end{itemize}
+    
+    \item \textbf{Belgische Bankstructuur}:
+    \begin{itemize}
+        \item Dominante aanwezigheid van traditionele banken (KBC, Belfius, ING, Argenta)
+        \item Relatief lage adoptie van fintech oplossingen
+        \item Sterke focus op persoonlijke bankrelaties
+        \item Impact op de applicatie:
+        \begin{itemize}
+            \item Prioriteit voor integratie met traditionele Belgische banken
+            \item Extra focus op gebruiksvriendelijkheid voor minder tech-savvy gebruikers
+            \item Ondersteuning van Belgische bank-specifieke features
+        \end{itemize}
+    \end{itemize}
+    
+    \item \textbf{Regulatorische Context}:
+    \begin{itemize}
+        \item Strikte Belgische privacywetgeving bovenop GDPR
+        \item Specifieke bankregulering door de Nationale Bank van België
+        \item Impact op de applicatie:
+        \begin{itemize}
+            \item Extra privacy controls voor Belgische gebruikers
+            \item Compliance met Belgische bankregulering
+            \item Specifieke data retention policies voor Belgische context
+        \end{itemize}
+    \end{itemize}
+\end{itemize}
+
+\subsection{Verschillen met Andere Europese Markten}
+
+De Belgische markt verschilt op verschillende punten van andere Europese markten:
+
+\begin{enumerate}
+    \item \textbf{Verenigd Koninkrijk}:
+    \begin{itemize}
+        \item UK heeft een meer ontwikkelde fintech sector
+        \item Open Banking is verder geïmplementeerd
+        \item Minder focus op persoonlijke bankrelaties
+        \item Impact: Extra educatieve elementen nodig voor Belgische gebruikers
+    \end{itemize}
+    
+    \item \textbf{Nederland}:
+    \begin{itemize}
+        \item Nederland heeft meer digitale banken
+        \item Hogere adoptie van digitale betaalmethoden
+        \item Minder complexe bankstructuur
+        \item Impact: Extra focus op traditionele bankintegratie in België
+    \end{itemize}
+    
+    \item \textbf{Frankrijk}:
+    \begin{itemize}
+        \item Frankrijk heeft andere betaalgewoonten
+        \item Andere bankstructuur
+        \item Impact: Aanpassing van betaalflows voor Belgische context
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Belgische Specifieke Functionaliteiten}
+
+Gezien de Belgische context zou de applicatie specifieke functionaliteiten moeten bevatten:
+
+\begin{itemize}
+    \item \textbf{Betaalintegratie}:
+    \begin{itemize}
+        \item Ondersteuning van Bancontact/Mister Cash
+        \item Integratie met Payconiq
+        \item Ondersteuning van Belgische bankkaarten
+    \end{itemize}
+    
+    \item \textbf{Fiscale Functionaliteiten}:
+    \begin{itemize}
+        \item Automatische BTW-categorisering
+        \item Export voor Belgische belastingaangifte
+        \item Ondersteuning van Belgische fiscale categorieën
+    \end{itemize}
+    
+    \item \textbf{Lokale Diensten}:
+    \begin{itemize}
+        \item Integratie met Belgische nutsbedrijven
+        \item Ondersteuning van Belgische abonnementen
+        \item Lokale betalingsherinneringen
+    \end{itemize}
+\end{itemize}
+
+\subsection{Implementatie Aanpassingen}
+
+Deze Belgische specificaties vereisen specifieke aanpassingen in de implementatie:
+
+\begin{enumerate}
+    \item \textbf{Technische Aanpassingen}:
+    \begin{itemize}
+        \item Implementatie van meertalige ondersteuning
+        \item Aanpassing van API-integraties voor Belgische banken
+        \item Implementatie van Belgische betaalstandaarden
+    \end{itemize}
+    
+    \item \textbf{UI/UX Aanpassingen}:
+    \begin{itemize}
+        \item Cultuurspecifieke interface-elementen
+        \item Aangepaste help en documentatie
+        \item Lokale gebruikerservaring
+    \end{itemize}
+    
+    \item \textbf{Compliance Aanpassingen}:
+    \begin{itemize}
+        \item Belgische privacy controls
+        \item Lokale regelgeving compliance
+        \item Specifieke data handling voor Belgische context
+    \end{itemize}
+\end{enumerate}
+
+Deze focus op de Belgische markt zorgt ervoor dat de applicatie beter aansluit bij de lokale behoeften en gewoonten, wat essentieel is voor succesvolle adoptie in de Belgische markt. Het vereist wel extra ontwikkelingsinspanning en zorgvuldige implementatie van lokale specificaties.
+
+\setminted{breaklines}
 
 
 

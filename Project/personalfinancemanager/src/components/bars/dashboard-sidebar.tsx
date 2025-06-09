@@ -6,6 +6,8 @@ import Wallet from '../icons/Wallet';
 import BudgetIcon from '../icons/BudgetIcon';
 import Subs from '../icons/Subs';
 import { useRouter } from 'next/navigation';
+import Image from 'next/image';
+import UserIcon from '../icons/UserIcon';
 
 interface SidebarProps {
   avatarUrl?: string;
@@ -80,7 +82,28 @@ const Sidebar: React.FC<SidebarProps> = ({ avatarUrl, fullName, activePage }) =>
           </div>
           <ul className="pt-4 mt-10 space-y-2 font-medium border-t border-gray-200 dark:border-gray-700">
             <li className="flex items-center mt-5">
-              {avatarUrl && <img src={avatarUrl} alt="User Avatar" className="w-10 h-10 rounded-full mr-4" />}
+              {avatarUrl ? (
+                <div className="relative w-10 h-10 mr-4">
+                  <Image
+                    src={avatarUrl}
+                    alt="User Avatar"
+                    fill
+                    className="rounded-full object-cover"
+                    onError={(e) => {
+                      const target = e.target as HTMLImageElement;
+                      target.style.display = 'none';
+                      target.parentElement?.querySelector('.fallback-icon')?.classList.remove('hidden');
+                    }}
+                  />
+                  <div className="fallback-icon hidden absolute inset-0">
+                    <UserIcon />
+                  </div>
+                </div>
+              ) : (
+                <div className="w-10 h-10 mr-4">
+                  <UserIcon />
+                </div>
+              )}
               <div className="">
                 <p className="font-semibold">{fullName}</p>
                 <button className="text-gray-400 hover:text-white" onClick={() => router.push('/profile')}>Profiel bekijken</button>

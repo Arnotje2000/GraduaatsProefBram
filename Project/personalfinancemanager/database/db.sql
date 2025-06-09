@@ -142,7 +142,7 @@ create table if not exists public.budgets (
     category_id uuid references public.categories on delete set null,
     total_amount decimal(15,2) not null,
     remaining_amount decimal(15,2) not null,
-    period text not null check (period in ('monthly', 'yearly')),
+    period text not null check (period in ('weekly', 'monthly', 'yearly')),
     start_date timestamp with time zone not null,
     end_date timestamp with time zone not null,
     is_active boolean default true,
