@@ -3,7 +3,7 @@ import { createClient } from "@/utils/supabase/server";
 import Sidebar from "@/components/bars/dashboard-sidebar";
 import TopBar from "@/components/bars/topBar";
 import WalletContent from "@/app/wallet/WalletContent";
-import { getAccountsWithTransactions } from "@/API/WalletPage";
+import { getAccounts } from "./action";
 
 export default async function WalletPage() {
   const supabase = await createClient();
@@ -16,7 +16,7 @@ export default async function WalletPage() {
   const firstName = data.user.user_metadata.full_name?.split(' ')[0];
   const avatarUrl = data.user.user_metadata.avatar_url;
 
-  const accounts = await getAccountsWithTransactions(data.user.id);
+  const accounts = await getAccounts(data.user.id);
 
   return (
     <div className="flex h-screen bg-gray-50 overflow-hidden">

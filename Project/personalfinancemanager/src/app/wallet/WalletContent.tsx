@@ -19,7 +19,7 @@ import { CSS } from '@dnd-kit/utilities';
 import Link from 'next/link';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import { createClient } from "@/utils/supabase/client";
-import { getAccountsWithTransactions } from "@/API/WalletPage";
+import { getAccounts } from './action';
 
 const formatCurrency = (amount: number, currency: string) => {
   return new Intl.NumberFormat('nl-NL', {
@@ -466,7 +466,7 @@ export default function WalletContent({ accounts }: WalletContentProps) {
           try {
             const { data: userData } = await supabase.auth.getUser();
             if (userData?.user) {
-              const updatedAccounts = await getAccountsWithTransactions(userData.user.id);
+              const updatedAccounts = await getAccounts(userData.user.id);
               setLocalAccounts(updatedAccounts);
               setSortedAccounts(updatedAccounts);
             }

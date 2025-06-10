@@ -23,7 +23,6 @@ export async function getUserProfile(userId: string): Promise<UserProfile | null
       .single();
     
     if (userError) {
-      console.error('Error fetching user:', userError);
       throw userError;
     }
 
@@ -31,10 +30,17 @@ export async function getUserProfile(userId: string): Promise<UserProfile | null
       return null;
     }
 
-    return userData;
+    return {
+      id: userData.id,
+      email: userData.email,
+      first_name: userData.first_name,
+      last_name: userData.last_name,
+      avatar_url: userData.avatar_url,
+      created_at: userData.created_at,
+      updated_at: userData.updated_at
+    };
   } catch (error) {
-    console.error('Error in getUserProfile:', error);
-    throw error;
+    return null;
   }
 }
 
@@ -53,13 +59,11 @@ export async function updateUserProfile(userId: string, data: Partial<UserProfil
       .eq('id', userId);
 
     if (userError) {
-      console.error('Error updating user:', userError);
       throw userError;
     }
 
     return true;
   } catch (error) {
-    console.error('Error in updateUserProfile:', error);
-    throw error;
+    return false;
   }
 } 

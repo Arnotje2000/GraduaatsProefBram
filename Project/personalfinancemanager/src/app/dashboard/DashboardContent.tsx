@@ -4,13 +4,13 @@ import Sidebar from "@/components/bars/dashboard-sidebar";
 import TopBar from "@/components/bars/topBar";
 import { getTransactionsForUser } from "@/app/transactions/action";
 import { getBudgetsForUser } from "@/app/budgets/action";
-import { getAccountsWithTransactions } from "@/API/WalletPage";
 import DashboardChartClient from './DashboardChartClient';
 import DashboardNavButton from '@/components/dashboard/DashboardNavButton';
 import { getSubscriptionsForUser } from '@/app/subscriptions/action';
 import SpendingByCategoryBar from './SpendingByCategoryBar';
 import { Card, CardContent } from '@/components/ui/card';
 import Link from 'next/link';
+import { getAccounts } from "../wallet/action";
 
 export default async function DashboardContent() {
   const supabase = await createClient();
@@ -26,7 +26,7 @@ export default async function DashboardContent() {
   // Fetch data from different sections
   const transactions = await getTransactionsForUser();
   const budgets = await getBudgetsForUser();
-  const accounts = await getAccountsWithTransactions(data.user.id);
+  const accounts = await getAccounts(data.user.id);
   const subscriptions = await getSubscriptionsForUser();
 
   // Calculate total balance from all accounts
