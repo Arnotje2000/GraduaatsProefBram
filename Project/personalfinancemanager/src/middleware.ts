@@ -2,8 +2,7 @@ import { type NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/utils/supabase/middleware";
 
 // Define protected and public routes
-const protectedRoutes = ['/dashboard', '/balances', '/transactions', '/subscriptions'];
-const publicRoutes = ['/login', '/signup', '/'];
+const protectedRoutes = ['/dashboard', '/wallet', '/transactions', '/subscriptions', '/budgets'];
 const authRoutes = ['/login', '/signup'];
 
 export async function middleware(request: NextRequest) {

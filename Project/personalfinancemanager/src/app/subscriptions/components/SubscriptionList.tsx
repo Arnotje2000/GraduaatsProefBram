@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Subscription } from './action';
+import { Subscription } from '../action';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { format } from 'date-fns';
@@ -10,7 +10,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { createSubscription, updateSubscription, deleteSubscription } from './action';
+import { createSubscription, updateSubscription, deleteSubscription } from '../action';
 import Pagination from '@/components/pagination/pagination';
 import { addMonths, addWeeks, addYears, addDays } from 'date-fns';
 import Image from 'next/image';

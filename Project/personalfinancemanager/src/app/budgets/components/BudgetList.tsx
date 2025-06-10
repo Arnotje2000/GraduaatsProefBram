@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { Budget, Category } from '@/types/database.types'
-import { createBudget, updateBudget, deleteBudget, getCategories, getBudgetsProgressData } from './action'
+import { createBudget, updateBudget, deleteBudget, getCategories, getBudgetsProgressData } from '../action'
 import { getTransactionsForUser } from '@/app/transactions/action'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -15,12 +15,13 @@ import { format, differenceInDays, addWeeks, addMonths, addYears, startOfDay, is
 import { nl } from 'date-fns/locale'
 import Pagination from '@/components/pagination/pagination'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog"
+import { useRouter } from 'next/navigation'
 
 type BudgetFormData = {
   category_id: string
-  total_amount: number
+  total_amount: string
   period: 'weekly' | 'monthly' | 'yearly'
-  period_count: number
+  period_count: string
   start_date: string
   end_date: string
   is_active: boolean
@@ -42,6 +43,8 @@ interface BudgetListProps {
 const ITEMS_PER_PAGE = 6;
 
 export default function BudgetList({ budgets: initialBudgets = [], userId }: BudgetListProps) {
+  const router = useRouter();
+
   const getRemainingDays = (endDate: string | null) => {
     if (!endDate) return 0;
     const days = differenceInDays(new Date(endDate), new Date())
@@ -75,9 +78,9 @@ export default function BudgetList({ budgets: initialBudgets = [], userId }: Bud
   const [currentPage, setCurrentPage] = useState(1)
   const [formData, setFormData] = useState<BudgetFormData>({
     category_id: '',
-    total_amount: 0,
+    total_amount: '',
     period: 'monthly',
-    period_count: 1,
+    period_count: '',
     start_date: format(startOfDay(new Date()), 'yyyy-MM-dd'),
     end_date: '',
     is_active: true
@@ -92,11 +95,11 @@ export default function BudgetList({ budgets: initialBudgets = [], userId }: Bud
     const start = new Date(formData.start_date);
     let end = new Date(start);
     if (formData.period === 'weekly') {
-      end.setDate(start.getDate() + 7 * (formData.period_count || 1));
+      end.setDate(start.getDate() + 7 * (formData.period_count === '' ? 1 : parseInt(formData.period_count)));
     } else if (formData.period === 'monthly') {
-      end.setMonth(start.getMonth() + (formData.period_count || 1));
+      end.setMonth(start.getMonth() + (formData.period_count === '' ? 1 : parseInt(formData.period_count)));
     } else if (formData.period === 'yearly') {
-      end.setFullYear(start.getFullYear() + (formData.period_count || 1));
+      end.setFullYear(start.getFullYear() + (formData.period_count === '' ? 1 : parseInt(formData.period_count)));
     }
     // Zet de end_date in de juiste string notatie (YYYY-MM-DD)
     const endDateString = end.toISOString().split('T')[0];
@@ -219,14 +222,17 @@ export default function BudgetList({ budgets: initialBudgets = [], userId }: Bud
     try {
       const budgetData = {
         ...formData,
+        total_amount: parseFloat(formData.total_amount as string),
+        period_count: parseInt(formData.period_count as string),
         user_id: userId,
-        remaining_amount: formData.total_amount
+        remaining_amount: parseFloat(formData.total_amount as string)
       }
 
       if (editingBudget) {
         const updatedBudget = await updateBudget(editingBudget.id, budgetData)
         if (updatedBudget) {
           setBudgets(budgets.map(b => b.id === updatedBudget.id ? { ...updatedBudget, category: b.category } : b))
+          router.refresh();
         }
       } else {
         // 1. Maak het budget aan
@@ -282,15 +288,16 @@ export default function BudgetList({ budgets: initialBudgets = [], userId }: Bud
           }
           // 6. Update de lokale state met het nieuwe budget
           setBudgets(prevBudgets => [...prevBudgets, { ...newBudget, category: categories.find(c => c.id === newBudget.category_id) }])
+          router.refresh();
         }
       }
       setIsOpen(false)
       setEditingBudget(null)
       setFormData({
         category_id: '',
-        total_amount: 0,
+        total_amount: '',
         period: 'monthly',
-        period_count: 1,
+        period_count: '',
         start_date: format(startOfDay(new Date()), 'yyyy-MM-dd'),
         end_date: '',
         is_active: true
@@ -318,9 +325,9 @@ export default function BudgetList({ budgets: initialBudgets = [], userId }: Bud
     setEditingBudget(budget)
     setFormData({
       category_id: budget.category_id || '',
-      total_amount: budget.total_amount,
+      total_amount: budget.total_amount.toString(),
       period: budget.period,
-      period_count: 1, // Default to 1, will be calculated based on start and end date
+      period_count: '1', // Default to 1, will be calculated based on start and end date
       start_date: format(new Date(budget.start_date || ''), 'yyyy-MM-dd'),
       end_date: format(new Date(budget.end_date || ''), 'yyyy-MM-dd'),
       is_active: budget.is_active
@@ -333,9 +340,9 @@ export default function BudgetList({ budgets: initialBudgets = [], userId }: Bud
     setEditingBudget(null)
     setFormData({
       category_id: '',
-      total_amount: 0,
+      total_amount: '',
       period: 'monthly',
-      period_count: 1,
+      period_count: '',
       start_date: format(startOfDay(new Date()), 'yyyy-MM-dd'),
       end_date: '',
       is_active: true
@@ -425,7 +432,9 @@ export default function BudgetList({ budgets: initialBudgets = [], userId }: Bud
                 <Input
                   type="number"
                   value={formData.total_amount}
-                  onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFormData({ ...formData, total_amount: parseFloat(e.target.value) })}
+                  onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                    setFormData({ ...formData, total_amount: e.target.value });
+                  }}
                   required
                   className="h-12 bg-white border-gray-300 rounded-lg"
                 />
@@ -456,7 +465,9 @@ export default function BudgetList({ budgets: initialBudgets = [], userId }: Bud
                   type="number"
                   min="1"
                   value={formData.period_count}
-                  onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFormData({ ...formData, period_count: parseInt(e.target.value) })}
+                  onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                    setFormData({ ...formData, period_count: e.target.value });
+                  }}
                   required
                   className="h-12 bg-white border-gray-300 rounded-lg"
                 />

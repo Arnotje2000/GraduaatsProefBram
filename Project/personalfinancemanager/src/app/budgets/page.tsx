@@ -1,6 +1,6 @@
 import { createClient } from '@/utils/supabase/server'
 import { redirect } from 'next/navigation'
-import BudgetList from './BudgetList'
+import BudgetList from './components/BudgetList'
 import Sidebar from '@/components/bars/dashboard-sidebar'
 import TopBar from '@/components/bars/topBar'
 import { Budget, Category } from '@/types/database.types'

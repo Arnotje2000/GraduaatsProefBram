@@ -1,3 +1,4 @@
+
 export type Json =
   | string
   | number
@@ -483,4 +484,47 @@ export interface BudgetFormData {
   start_date: string
   end_date: string | null
   is_active: boolean
+}
+
+export interface ExtendedAccount {
+  id: string;
+  name: string;
+  balance: number;
+  type: {
+    id: string;
+    name: string;
+    description: string | null;
+  };
+  currency: {
+    id: string;
+    code: string;
+    symbol: string;
+  };
+  icon?: {
+    id: string;
+    name: string;
+    path: string;
+  };
+  payment_methods: Array<{
+    id: string;
+    name: string;
+    card_number: string;
+    provider: {
+      icon: {
+        path: string;
+        name: string;
+      }
+    }
+  }>;
+  transactions: Array<{
+    id: string;
+    amount: number;
+    description: string;
+    date: string;
+    type_id: string;
+    payment_method: {
+      id: string;
+      name: string;
+    }
+  }>;
 }

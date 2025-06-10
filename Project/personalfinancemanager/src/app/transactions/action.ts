@@ -1,14 +1,7 @@
 "use server";
 
-import { redirect } from "next/navigation";
 import { createClient } from "@/utils/supabase/server";
 import { Transaction } from "@/types/database.types";
-
-export async function logout() {
-  const supabase = await createClient();
-  await supabase.auth.signOut();
-  redirect("/login");
-}
 
 export async function getTransactionsForUser() {
   const supabase = await createClient();
@@ -18,14 +11,30 @@ export async function getTransactionsForUser() {
     return [];
   }
 
-  // Fetch transactions with correct joins for account and payment method
   const { data, error } = await supabase
     .from('transactions')
     .select(`
       *,
       account:account_id(id, name),
-      paymentMethod:payment_methods(id, name),
-      category:category_id(id, name, color:color_id(name, hex_value), icon:icon_id(name, path)),
+      paymentMethod:payment_methods(
+        id,
+        name,
+        card_number,
+        provider:providers(
+          id,
+          name
+        ),
+        account:accounts(
+          id,
+          name
+        )
+      ),
+      category:category_id(
+        id,
+        name,
+        color:color_id(name, hex_value),
+        icon:icon_id(name, path)
+      ),
       type:type_id(id, name, description)
     `)
     .eq('user_id', userData.user.id)

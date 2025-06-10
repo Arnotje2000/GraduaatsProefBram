@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/utils/supabase/server";
 import Sidebar from "@/components/bars/dashboard-sidebar";
 import TopBar from "@/components/bars/topBar";
-import SubscriptionList from "./SubscriptionList";
+import SubscriptionList from "./components/SubscriptionList";
 import { getSubscriptionsForUser } from "./action";
 
 export default async function SubscriptionsPage() {

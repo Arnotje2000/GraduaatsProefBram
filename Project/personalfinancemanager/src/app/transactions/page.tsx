@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/utils/supabase/server";
 import Sidebar from "@/components/bars/dashboard-sidebar";
 import TopBar from "@/components/bars/topBar";
-import TransactionList from "@/app/transactions/TransactionList";
+import TransactionList from "@/app/transactions/components/TransactionList";
 import { getTransactionsForUser } from "@/app/transactions/action";
 
 export default async function TransactionsPage() {

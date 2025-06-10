@@ -1,0 +1,89 @@
+{
+  "profile": {
+    "title": "Profiel",
+    "personalInfo": "Persoonlijke Gegevens",
+    "accountInfo": "Account Informatie",
+    "firstName": "Voornaam",
+    "lastName": "Achternaam",
+    "email": "Email",
+    "accountCreated": "Account aangemaakt",
+    "lastUpdated": "Laatst bijgewerkt",
+    "saveChanges": "Wijzigingen opslaan",
+    "edit": "Bewerken",
+    "cancel": "Annuleren",
+    "dashboard": "Dashboard",
+    "language": "Taal"
+  },
+  "common": {
+    "loading": "Laden...",
+    "goTo": "Ga naar"
+  },
+  "navigation": {
+    "dashboard": "Dashboard",
+    "wallet": "Portemonnee",
+    "transactions": "Transacties",
+    "budgets": "Budgetten",
+    "subscriptions": "Abonnementen",
+    "profile": "Profiel"
+  },
+  "dashboard": {
+    "totalBalance": "Totaal Saldo",
+    "activeBudgets": "Actieve Budgetten",
+    "subscriptionsCount": "Abonnementen",
+    "expensesByCategory": "Uitgaven per categorie in {month}",
+    "incomeAndExpenses": "Inkomsten en uitgaven in {month}",
+    "recentTransactions": "Recente Transacties",
+    "viewAll": "Bekijk alles",
+    "income": "Inkomsten",
+    "expenses": "Uitgaven",
+    "subscriptions": "Abonnementen"
+  },
+  "wallet": {
+    "title": "Portemonnee",
+    "addAccount": "Account toevoegen",
+    "editAccount": "Account bewerken",
+    "deleteAccount": "Account verwijderen",
+    "accountName": "Accountnaam",
+    "balance": "Saldo",
+    "type": "Type",
+    "currency": "Valuta"
+  },
+  "transactions": {
+    "title": "Transacties",
+    "addTransaction": "Transactie toevoegen",
+    "editTransaction": "Transactie bewerken",
+    "deleteTransaction": "Transactie verwijderen",
+    "description": "Beschrijving",
+    "amount": "Bedrag",
+    "date": "Datum",
+    "category": "Categorie",
+    "type": "Type",
+    "account": "Account"
+  },
+  "budgets": {
+    "title": "Budgetten",
+    "addBudget": "Budget toevoegen",
+    "editBudget": "Budget bewerken",
+    "deleteBudget": "Budget verwijderen",
+    "budgetName": "Budgetnaam",
+    "amount": "Bedrag",
+    "category": "Categorie",
+    "period": "Periode",
+    "active": "Actief"
+  },
+  "subscriptions": {
+    "title": "Abonnementen",
+    "addSubscription": "Abonnement toevoegen",
+    "editSubscription": "Abonnement bewerken",
+    "deleteSubscription": "Abonnement verwijderen",
+    "name": "Naam",
+    "amount": "Bedrag",
+    "frequency": "Frequentie",
+    "startDate": "Startdatum",
+    "endDate": "Einddatum",
+    "daily": "Dagelijks",
+    "weekly": "Wekelijks",
+    "monthly": "Maandelijks",
+    "yearly": "Jaarlijks"
+  }
+} 

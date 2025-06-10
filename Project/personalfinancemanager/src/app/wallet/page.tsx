@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/utils/supabase/server";
 import Sidebar from "@/components/bars/dashboard-sidebar";
 import TopBar from "@/components/bars/topBar";
-import WalletContent from "@/app/wallet/WalletContent";
+import WalletContent from "./components/WalletContent";
 import { getAccounts } from "./action";
 
 export default async function WalletPage() {

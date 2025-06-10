@@ -1,0 +1,89 @@
+{
+  "profile": {
+    "title": "Profil",
+    "personalInfo": "Informations Personnelles",
+    "accountInfo": "Informations du Compte",
+    "firstName": "Prénom",
+    "lastName": "Nom",
+    "email": "Email",
+    "accountCreated": "Compte créé",
+    "lastUpdated": "Dernière mise à jour",
+    "saveChanges": "Enregistrer les modifications",
+    "edit": "Modifier",
+    "cancel": "Annuler",
+    "dashboard": "Tableau de bord",
+    "language": "Langue"
+  },
+  "common": {
+    "loading": "Chargement...",
+    "goTo": "Aller à"
+  },
+  "navigation": {
+    "dashboard": "Tableau de bord",
+    "wallet": "Portefeuille",
+    "transactions": "Transactions",
+    "budgets": "Budgets",
+    "subscriptions": "Abonnements",
+    "profile": "Profil"
+  },
+  "dashboard": {
+    "totalBalance": "Solde Total",
+    "activeBudgets": "Nombre de Budgets Actifs",
+    "subscriptionsCount": "Nombre d'Abonnements",
+    "expensesByCategory": "Dépenses par catégorie en {month}",
+    "incomeAndExpenses": "Revenus et dépenses en {month}",
+    "recentTransactions": "Transactions Récentes",
+    "viewAll": "Voir tout",
+    "income": "Revenus",
+    "expenses": "Dépenses",
+    "subscriptions": "Abonnements"
+  },
+  "wallet": {
+    "title": "Portefeuille",
+    "addAccount": "Ajouter un compte",
+    "editAccount": "Modifier le compte",
+    "deleteAccount": "Supprimer le compte",
+    "accountName": "Nom du compte",
+    "balance": "Solde",
+    "type": "Type",
+    "currency": "Devise"
+  },
+  "transactions": {
+    "title": "Transactions",
+    "addTransaction": "Ajouter une transaction",
+    "editTransaction": "Modifier la transaction",
+    "deleteTransaction": "Supprimer la transaction",
+    "description": "Description",
+    "amount": "Montant",
+    "date": "Date",
+    "category": "Catégorie",
+    "type": "Type",
+    "account": "Compte"
+  },
+  "budgets": {
+    "title": "Budgets",
+    "addBudget": "Ajouter un budget",
+    "editBudget": "Modifier le budget",
+    "deleteBudget": "Supprimer le budget",
+    "budgetName": "Nom du budget",
+    "amount": "Montant",
+    "category": "Catégorie",
+    "period": "Période",
+    "active": "Actif"
+  },
+  "subscriptions": {
+    "title": "Abonnements",
+    "addSubscription": "Ajouter un abonnement",
+    "editSubscription": "Modifier l'abonnement",
+    "deleteSubscription": "Supprimer l'abonnement",
+    "name": "Nom",
+    "amount": "Montant",
+    "frequency": "Fréquence",
+    "startDate": "Date de début",
+    "endDate": "Date de fin",
+    "daily": "Quotidien",
+    "weekly": "Hebdomadaire",
+    "monthly": "Mensuel",
+    "yearly": "Annuel"
+  }
+} 

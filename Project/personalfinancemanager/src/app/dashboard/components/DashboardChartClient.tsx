@@ -10,6 +10,7 @@ import {
   Legend,
   ChartOptions
 } from 'chart.js';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 ChartJS.register(
   CategoryScale,
@@ -21,10 +22,12 @@ ChartJS.register(
 );
 
 interface Transaction {
-  amount: number;
+  id: string;
   date: string;
-  type_id: string;
-  type?: { name: string };
+  amount: number;
+  type?: {
+    name: string;
+  };
 }
 
 interface Subscription {
@@ -34,6 +37,8 @@ interface Subscription {
 }
 
 export default function DashboardChartClient({ transactions, subscriptions }: { transactions: Transaction[]; subscriptions: Subscription[] }) {
+  const { language } = useLanguage();
+  
   // Bepaal huidige maand
   const now = new Date();
   const currentMonth = now.getMonth();
@@ -74,8 +79,23 @@ export default function DashboardChartClient({ transactions, subscriptions }: { 
       return sum;
     }, 0);
 
+  const translations = {
+    nl: {
+      income: "Inkomsten",
+      expenses: "Uitgaven",
+      subscriptions: "Abonnementen"
+    },
+    fr: {
+      income: "Revenus",
+      expenses: "Dépenses",
+      subscriptions: "Abonnements"
+    }
+  };
+
+  const t = translations[language];
+
   const data = {
-    labels: ['Inkomsten', 'Uitgaven', 'Abonnementen'],
+    labels: [t.income, t.expenses, t.subscriptions],
     datasets: [
       {
         label: 'Bedrag',
@@ -106,7 +126,7 @@ export default function DashboardChartClient({ transactions, subscriptions }: { 
         beginAtZero: true,
         ticks: {
           callback: function(value) {
-            return `€${Number(value).toLocaleString('nl-NL', {
+            return `€${Number(value).toLocaleString(language === 'nl' ? 'nl-NL' : 'fr-FR', {
               minimumFractionDigits: 2,
               maximumFractionDigits: 2
             })}`;
